@@ -36,8 +36,8 @@ El proyecto desarrolla un Bot multifuncional autohospedado (_self-hosted_) para 
 1. Clona el repositorio:
 
    ```bash
-   git clone https://github.com/KevinUrreta/multifuncionalbot.git
-   cd MultifuncionalBot
+   git clone https://github.com/KevinUrreta/discord-bot.git
+   cd discord-bot
    ```
 
 2. Crea un archivo `.env` en la raíz del proyecto basándote en un ejemplo (debes definir las variables necesarias para Discord, PostgreSQL y Lavalink).
