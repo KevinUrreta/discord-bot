@@ -42,10 +42,26 @@ El proyecto desarrolla un Bot multifuncional autohospedado (_self-hosted_) para 
 
 2. Crea un archivo `.env` en la raíz del proyecto basándote en un ejemplo (debes definir las variables necesarias para Discord, PostgreSQL y Lavalink).
 
+   ```bash
+   cp .env.example .env
+   nano .env
+   ```
+
+   ```bash
+   DISCORD_TOKEN=discord.bot.token # tu token va aqui
+   ```
+
 3. Inicia el bot y los servicios necesarios:
 
    ```bash
-   docker-compose up -d
+   docker compose -f docker/docker-compose.yaml up -d --build
+   ```
+
+4. Recibir las actualizaciones del proyecto
+
+   ```bash
+   git pull
+   docker compose -f docker/docker-compose.yaml up -d --build --force-recreate
    ```
 
 ## Estructura del proyecto
