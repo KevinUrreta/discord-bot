@@ -28,8 +28,10 @@ El proyecto desarrolla un Bot multifuncional autohospedado (_self-hosted_) para 
 ### Requisitos previos
 
 - Docker y Docker Compose instalados.
-- Un token de bot de Discord (obtenido desde el Portal de Desarrolladores de Discord).
+- [Un token de bot de Discord](https://discord.com/developers/home).
 - Un servidor Lavalink (o puedes usar el contenedor incluido).
+
+Opcional: [Integración OAUTH de youtube](https://www.google.com/device). Por favor usa un `Burner account`, nunca tu cuenta principal.
 
 ### Instalación y ejecución
 
@@ -48,7 +50,11 @@ El proyecto desarrolla un Bot multifuncional autohospedado (_self-hosted_) para 
    ```
 
    ```bash
-   DISCORD_TOKEN=discord.bot.token # tu token va aqui
+   # Tu token va aqui
+   DISCORD_TOKEN=discord.bot.token
+
+   # Opcional: tu oauth token va aqui
+   PLUGINS_YOUTUBE_OAUTH_REFRESHTOKEN=youtube_source_oauth_integration
    ```
 
 3. Inicia el bot y los servicios necesarios:
