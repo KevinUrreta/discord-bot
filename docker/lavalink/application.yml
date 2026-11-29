@@ -76,8 +76,7 @@ plugins:
   youtube:
     enabled: true
     oauth:
-      enabled: false
-      # enabled: true
+      enabled: true
       # refreshToken: "${YOUTUBE_OAUTH_REFRESH_TOKEN}"
       # skipInitialization: true
     remoteCipher:
