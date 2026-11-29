@@ -54,7 +54,7 @@ Opcional: [Integración OAUTH de youtube](https://www.google.com/device). Por fa
    DISCORD_TOKEN=discord.bot.token
 
    # Opcional: tu oauth token va aqui
-   PLUGINS_YOUTUBE_OAUTH_REFRESHTOKEN=youtube_source_oauth_integration
+   YOUTUBE_OAUTH_REFRESH_TOKEN=youtube_source_oauth_integration
    ```
 
 3. Inicia el bot y los servicios necesarios:
