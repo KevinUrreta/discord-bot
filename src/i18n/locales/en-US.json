@@ -53,6 +53,17 @@
           }
         }
       },
+      "moderation": {
+        "purge": {
+          "success": {
+            "title": "Messages Deleted",
+            "description": "**{count}** messages have been deleted from this channel.",
+            "footer": {
+              "text": "Requested by: {user}"
+            }
+          }
+        }
+      },
       "music": {
         "play": {
           "voice_not_connected": {

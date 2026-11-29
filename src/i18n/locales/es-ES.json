@@ -53,6 +53,17 @@
           }
         }
       },
+      "moderation": {
+        "purge": {
+          "success": {
+            "title": "Mensajes eliminados",
+            "description": "Se han eliminado **{count}** mensajes de este canal.",
+            "footer": {
+              "text": "Pedido por: {user}"
+            }
+          }
+        }
+      },
       "music": {
         "play": {
           "voice_not_connected": {
