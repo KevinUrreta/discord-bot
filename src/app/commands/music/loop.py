@@ -21,6 +21,7 @@ class Loop(commands.Cog):
 
         :param ctx: Contexto del comando de Discord.
         """
+        # Verificar si el bot está conectado
         if ctx.voice_client is None:
             await ctx.send(
                 embed=await CustomEmbed.create(
@@ -33,6 +34,7 @@ class Loop(commands.Cog):
             return
         player: wavelink.Player = ctx.voice_client
 
+        # Verificar si hay música reproduciéndose
         if not player.current:
             await ctx.send(
                 embed=await CustomEmbed.create(
@@ -43,11 +45,13 @@ class Loop(commands.Cog):
                 )
             )
             return
+        # Alternar modo de la cola (loop <-> normal)
         player.queue.mode = (
             wavelink.QueueMode.loop
             if player.queue.mode != wavelink.QueueMode.loop
             else wavelink.QueueMode.normal
         )
+        # Notificar al usuario el nuevo estado del bucle
         if player.queue.mode == wavelink.QueueMode.loop:
             await ctx.send(
                 embed=await CustomEmbed.create(

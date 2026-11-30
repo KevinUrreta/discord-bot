@@ -36,6 +36,7 @@ class OnWavelinkTracksStart(commands.Cog):
         if player is None:
             return
 
+        # Determinar el canal donde anunciar la canción
         channel = getattr(player, "home", None)
         if not channel or not isinstance(channel, discord.abc.Messageable):
             return
@@ -44,6 +45,7 @@ class OnWavelinkTracksStart(commands.Cog):
         if guild is None:
             return
 
+        # Evitar anunciar si está en modo bucle de una sola canción
         queue = player.queue
         if (
             queue.mode == wavelink.QueueMode.loop
@@ -52,6 +54,7 @@ class OnWavelinkTracksStart(commands.Cog):
         ):
             return
 
+        # Sincronizar ajustes de volumen y autoplay desde la base de datos
         try:
             repo = GuildSettingsRepository(self.client.db)
             settings = await repo.read(guild.id)
@@ -65,6 +68,7 @@ class OnWavelinkTracksStart(commands.Cog):
                 else "disabled"
             )
 
+            # Aplicar modo de reproducción automática
             if autoplay_mode == "enabled":
                 player.autoplay = wavelink.AutoPlayMode.enabled
             elif autoplay_mode == "partial":
@@ -73,8 +77,10 @@ class OnWavelinkTracksStart(commands.Cog):
                 player.autoplay = wavelink.AutoPlayMode.disabled
 
         except Exception:
+            # Log de errores durante la sincronización
             logger.exception("Error synchronizing music settings.")
 
+        # Obtener información de la pista para el embed
         track: wavelink.Playable = payload.track
         data = await metadata.get_original_info(track.uri or "", track)
 
@@ -84,6 +90,7 @@ class OnWavelinkTracksStart(commands.Cog):
             "author_avatar", self.client.user.display_avatar.url
         )
 
+        # Enviar embed con información de la pista actual
         await channel.send(
             embed=await CustomEmbed.create(
                 guild,

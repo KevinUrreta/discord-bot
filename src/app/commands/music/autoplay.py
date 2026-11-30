@@ -33,12 +33,14 @@ class AutoplayCommand(commands.Cog):
         if guild is None:
             return
 
+        # Obtener configuración del servidor
         repo = GuildSettingsRepository(self.client.db)
         settings = await repo.read(guild.id)
         if settings is None:
             settings = await repo.create(guild_id=guild.id)
         current_mode = settings.autoplay or "disabled"
 
+        # Si no se proporciona modo, mostrar el actual
         if mode is None:
             await ctx.send(
                 embed=await CustomEmbed.create(
@@ -51,6 +53,7 @@ class AutoplayCommand(commands.Cog):
             )
             return
 
+        # Normalizar el modo introducido
         mode_lower = mode.lower()
         if mode_lower in ["true", "enabled", "on"]:
             new_mode = "enabled"
@@ -59,6 +62,7 @@ class AutoplayCommand(commands.Cog):
         elif mode_lower in ["false", "disabled", "off"]:
             new_mode = "disabled"
         else:
+            # Notificar si el modo es inválido
             await ctx.send(
                 embed=await CustomEmbed.create(
                     ctx,
@@ -69,8 +73,10 @@ class AutoplayCommand(commands.Cog):
             )
             return
 
+        # Actualizar configuración en la base de datos
         await repo.update(guild.id, autoplay=new_mode)
 
+        # Actualizar el modo en el reproductor si está conectado
         if ctx.voice_client:
             player = cast(wavelink.Player, ctx.voice_client)
             if new_mode == "enabled":
@@ -80,6 +86,7 @@ class AutoplayCommand(commands.Cog):
             else:
                 player.autoplay = wavelink.AutoPlayMode.disabled
 
+        # Confirmar el cambio realizado
         await ctx.send(
             embed=await CustomEmbed.create(
                 ctx,

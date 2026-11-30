@@ -20,6 +20,7 @@ class OnMemberJoin(commands.Cog):
 
         :param member: Miembro afectado por el evento.
         """
+        # Loguear información del nuevo miembro incorporado al servidor
         logger.info(
             f'New member joined: {member} (ID: {member.id}) to server "{member.guild.name}"'
         )

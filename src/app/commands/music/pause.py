@@ -23,6 +23,7 @@ class Pause(commands.Cog):
 
         :param ctx: Contexto del comando de Discord.
         """
+        # Verificar si el bot está conectado
         if ctx.voice_client is None:
             await ctx.send(
                 embed=await CustomEmbed.create(
@@ -35,6 +36,7 @@ class Pause(commands.Cog):
             return
         player: wavelink.Player = ctx.voice_client
 
+        # Verificar si hay algo reproduciéndose
         if not player.playing:
             await ctx.send(
                 embed=await CustomEmbed.create(
@@ -45,7 +47,9 @@ class Pause(commands.Cog):
                 )
             )
             return
+        # Pausar el reproductor
         await player.pause(True)
+        # Confirmar la pausa al usuario
         await ctx.send(
             embed=await CustomEmbed.create(
                 ctx,

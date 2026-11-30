@@ -32,16 +32,20 @@ class Language(commands.Cog):
         :param language: Código del idioma al que se quiere cambiar; si está vacío, consulta el actual.
         """
 
+        # Obtener el servidor actual
         guild = ctx.guild
         if guild is None:
             return
 
+        # Leer configuración del servidor
         repo = GuildSettingsRepository(self.client.db)
         settings = await repo.read(guild.id)
         if settings is None:
+            # Crear configuración por defecto si no existe
             settings = await repo.create(guild_id=guild.id)
         current = settings.language
 
+        # Si no se proporciona idioma, mostrar el actual y los soportados
         if language is None:
             await ctx.send(
                 embed=await CustomEmbed.create(
@@ -54,8 +58,10 @@ class Language(commands.Cog):
             )
             return
 
+        # Normalizar el código de idioma recibido
         normalized = translator.normalize(language)
 
+        # Si el idioma no es soportado, avisar al usuario
         if normalized is None:
             await ctx.send(
                 embed=await CustomEmbed.create(
@@ -68,7 +74,9 @@ class Language(commands.Cog):
             )
             return
 
+        # Actualizar el idioma en la base de datos
         await repo.update(guild.id, language=normalized)
+        # Confirmar el cambio
         await ctx.send(
             embed=await CustomEmbed.create(
                 ctx,

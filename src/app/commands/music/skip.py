@@ -23,6 +23,7 @@ class Skip(commands.Cog):
 
         :param ctx: Contexto del comando de Discord.
         """
+        # Verificar si el bot está conectado
         if ctx.voice_client is None:
             await ctx.send(
                 embed=await CustomEmbed.create(
@@ -35,6 +36,7 @@ class Skip(commands.Cog):
             return
         player: wavelink.Player = ctx.voice_client
 
+        # Verificar si hay una canción reproduciéndose
         if player.current is None:
             await ctx.send(
                 embed=await CustomEmbed.create(
@@ -45,7 +47,9 @@ class Skip(commands.Cog):
                 )
             )
             return
+        # Saltar a la siguiente pista
         await player.skip(force=True)
+        # Confirmar el salto al usuario
         await ctx.send(
             embed=await CustomEmbed.create(
                 ctx,

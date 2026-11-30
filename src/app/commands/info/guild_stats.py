@@ -30,26 +30,32 @@ class Server(commands.Cog):
         :param ctx: Contexto del comando de Discord.
         """
 
+        # Obtener el servidor desde el contexto
         guild = ctx.guild
         if guild is None:
             return
 
+        # Inicializar repositorios para obtener datos estadísticos
         guild_repo = GuildRepository(self.client.db)
         settings_repo = GuildSettingsRepository(self.client.db)
         members_repo = MemberRepository(self.client.db)
         users_repo = UserRepository(self.client.db)
 
+        # Leer información del servidor y sus configuraciones
         db_guild = await guild_repo.read(guild.id)
         db_settings = await settings_repo.read(guild.id)
 
+        # Obtener y contar miembros del servidor
         all_members = await members_repo.list_all()
         guild_members = [m for m in all_members if m.guild_id == guild.id]
 
         member_count_db = len(guild_members)
 
+        # Contar usuarios únicos
         unique_user_ids = {m.user_id for m in guild_members}
         user_count_db = len(unique_user_ids)
 
+        # Encontrar al usuario más antiguo del servidor
         if guild_members:
             try:
                 oldest_member = min(
@@ -63,6 +69,7 @@ class Server(commands.Cog):
         else:
             oldest_name = "No disponible"
 
+        # Enviar embed con las estadísticas recolectadas
         await ctx.send(
             embed=await CustomEmbed.create(
                 ctx,

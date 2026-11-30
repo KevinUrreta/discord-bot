@@ -36,19 +36,23 @@ class SyncData(commands.Cog):
         actualizada la información
         """
         try:
+            # Inicializar repositorios para acceso a datos
             guilds = GuildRepository(self.client.db)
             settings = GuildSettingsRepository(self.client.db)
             users = UserRepository(self.client.db)
             members = MemberRepository(self.client.db)
 
+            # Obtener servidores y miembros actuales del bot en Discord
             active_guild_ids = {guild.id for guild in self.client.guilds}
             active_members: set[tuple[int, int]] = set()
 
+            # Recorrer servidores y sincronizar datos
             for guild in self.client.guilds:
                 db_guild = await guilds.read(guild.id)
 
                 guild_joined_at = guild.me.joined_at if guild.me else None
 
+                # Crear o actualizar servidor si es necesario
                 if db_guild is None:
                     await guilds.create(
                         id=guild.id, name=guild.name, joined_at=guild_joined_at
@@ -60,12 +64,15 @@ class SyncData(commands.Cog):
                         guild.id, name=guild.name, joined_at=guild_joined_at
                     )
 
+                # Asegurar configuraciones iniciales del servidor
                 if await settings.read(guild.id) is None:
                     await settings.create(guild_id=guild.id)
 
+                # Sincronizar miembros del servidor
                 async for member in guild.fetch_members(limit=None):
                     active_members.add((guild.id, member.id))
 
+                    # Sincronizar usuario (Discord)
                     user = await users.read(member.id)
                     if user is None:
                         await users.create(
@@ -76,11 +83,13 @@ class SyncData(commands.Cog):
                     elif user.username != member.name:
                         await users.update(member.id, username=member.name)
 
+                    # Preparar datos de membresía
                     data: dict[str, str | datetime | None] = {"nickname": member.nick}
 
                     if member.joined_at is not None:
                         data["joined_guild_at"] = member.joined_at
 
+                    # Crear o actualizar relación miembro-servidor
                     db_member = await members.read(guild.id, member.id)
                     if db_member is None:
                         await members.create(
@@ -93,11 +102,13 @@ class SyncData(commands.Cog):
                     ):
                         await members.update(guild.id, member.id, **data)
 
+            # Eliminar datos de miembros que ya no están en servidores activos
             for member in await members.list_all():
                 key = (member.guild_id, member.user_id)
                 if member.guild_id in active_guild_ids and key not in active_members:
                     await members.delete(*key)
 
+            # Eliminar servidores que ya no están accesibles
             for guild in await guilds.list_all():
                 if guild.id not in active_guild_ids:
                     await guilds.delete(guild.id)
@@ -105,6 +116,7 @@ class SyncData(commands.Cog):
             logger.info("Sincronización completa finalizada.")
 
         except Exception as e:
+            # Capturar y loguear errores durante la sincronización
             logger.exception(
                 f"Error durante la sincronización de la base de datos: {e}"
             )

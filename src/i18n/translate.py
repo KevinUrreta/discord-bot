@@ -26,6 +26,7 @@ class Translator:
         self.__setup_normalization()
 
     def __load_locales(self) -> None:
+        # Cargar archivos JSON de la carpeta locales
         if not self.__locales_dir.exists():
             return
 
@@ -35,9 +36,11 @@ class Translator:
                 with open(file_path, "r", encoding="utf-8") as f:
                     self.__translations[lang_code] = json.load(f)
             except Exception as e:
+                # Log de error si el archivo de idioma no se puede leer
                 print(f"Error loading language file {lang_code}: {e}")
 
     def __setup_normalization(self) -> None:
+        # Configurar mapeo de idiomas para normalización
         self.supported = list[str](self.__translations.keys())
         self.mapping = {}
         for code in self.supported:
@@ -46,6 +49,7 @@ class Translator:
             self.mapping[canonical.lower()] = canonical
             self.mapping[canonical.upper()] = canonical
 
+            # Soporte para códigos cortos (ej: 'en' para 'en-US')
             short_code = code.split("-")[0].split("_")[0]
             self.mapping[short_code] = canonical
             self.mapping[short_code.lower()] = canonical
@@ -69,6 +73,7 @@ class Translator:
         return self.supported
 
     async def __get_guild_language(self, client, guild_id: int | None) -> str:
+        # Obtener idioma configurado para el servidor, por defecto es inglés
         if client is None or guild_id is None:
             return self.__default_lang
 
@@ -83,6 +88,7 @@ class Translator:
 
     @staticmethod
     def __traverse(data: Any, keys: list) -> Any:
+        # Navegar por el diccionario de traducciones usando la clave dividida
         for k in keys:
             if isinstance(data, dict) and k in data:
                 data = data[k]
@@ -106,6 +112,7 @@ class Translator:
         :param kwargs: Argumentos para formatear la cadena.
         :return: Cadena traducida, diccionario o lista.
         """
+        # Determinar el objeto Guild si es posible
         if isinstance(target, commands.Context):
             guild = target.guild
             client = target.bot
@@ -114,18 +121,23 @@ class Translator:
         else:
             guild = None
 
+        # Obtener idioma para este servidor
         lang = await self.__get_guild_language(client, guild.id if guild else None)
 
+        # Dividir clave de traducción para recorrer el diccionario JSON
         keys = key.split(".")
 
+        # Buscar en el idioma seleccionado
         result = self.__traverse(self.__translations.get(lang), keys)
 
+        # Fallback al idioma por defecto si no se encuentra
         if result is None:
             result = self.__traverse(self.__translations.get(self.__default_lang), keys)
 
         if result is None:
             return key
 
+        # Aplicar formato de parámetros si es una cadena
         if isinstance(result, str):
             if kwargs:
                 try:

@@ -23,20 +23,25 @@ class OnVoiceStateUpdate(commands.Cog):
         :param before: Estado del objeto antes de la actualización.
         :param after: Estado del objeto después de la actualización.
         """
+        # Registrar el cambio de canal en los logs
         logger.info(
             f'Voice state updated for {member}: left "{before.channel}" and joined "{after.channel}"'
         )
 
+        # Verificar si el miembro salió de un canal
         channel = before.channel
         if channel is None:
             return
 
+        # Verificar si el bot está en ese mismo canal
         player = member.guild.voice_client
         if player is None or player.channel != channel:
             return
 
+        # Verificar si quedan miembros humanos en el canal
         if any(not voice_member.bot for voice_member in channel.members):
             return
 
+        # Desactivar autoplay y desconectar si el canal está vacío de humanos
         player.autoplay = wavelink.AutoPlayMode.disabled
         await player.disconnect()

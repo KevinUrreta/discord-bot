@@ -23,6 +23,7 @@ class Leave(commands.Cog):
 
         :param ctx: Contexto del comando de Discord.
         """
+        # Verificar si el bot está conectado
         if ctx.voice_client is None:
             await ctx.send(
                 embed=await CustomEmbed.create(
@@ -34,8 +35,10 @@ class Leave(commands.Cog):
             )
             return
 
+        # Desconectar del canal de voz
         await ctx.voice_client.disconnect()
 
+        # Confirmar la desconexión al usuario
         await ctx.send(
             embed=await CustomEmbed.create(
                 ctx,

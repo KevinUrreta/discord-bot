@@ -24,6 +24,7 @@ class Remove(commands.Cog):
         :param ctx: Contexto del comando de Discord.
         :param position: Posición de la canción en la cola (1-based).
         """
+        # Verificar si el bot está conectado
         if ctx.voice_client is None:
             await ctx.send(
                 embed=await CustomEmbed.create(
@@ -35,6 +36,8 @@ class Remove(commands.Cog):
             )
             return
         player: wavelink.Player = ctx.voice_client
+
+        # Verificar si la cola está vacía
         if player.queue.is_empty:
             await ctx.send(
                 embed=await CustomEmbed.create(
@@ -46,6 +49,7 @@ class Remove(commands.Cog):
             )
             return
 
+        # Obtener lista de reproducción y validar posición
         playlist = list[wavelink.Playable](player.queue)
         if position < 1 or position > len(playlist):
             await ctx.send(
@@ -57,9 +61,12 @@ class Remove(commands.Cog):
                 )
             )
             return
+
+        # Remover la canción seleccionada
         song = playlist[position - 1]
         player.queue.remove(song)
 
+        # Confirmar la eliminación al usuario
         await ctx.send(
             embed=await CustomEmbed.create(
                 ctx,

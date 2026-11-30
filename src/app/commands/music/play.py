@@ -25,7 +25,9 @@ class Play(commands.Cog):
         :param ctx: Contexto del comando de Discord.
         :param query: Búsqueda o URL de la canción a reproducir.
         """
+        # Verificar si el bot ya está conectado a un canal de voz
         if ctx.voice_client is None:
+            # Si el usuario no está en un canal de voz, no se puede reproducir
             if not ctx.author.voice:
                 await ctx.send(
                     embed=await CustomEmbed.create(
@@ -37,13 +39,15 @@ class Play(commands.Cog):
                 )
                 return
 
+            # Conectar al canal de voz del usuario si no está conectado
             player: wavelink.Player = await ctx.author.voice.channel.connect(
                 cls=wavelink.Player
             )
         else:
+            # Usar el reproductor existente si ya está conectado
             player = ctx.voice_client
 
-        # Lock the player to this channel...
+        # Bloquear el reproductor a este canal para evitar conflictos
         if not hasattr(player, "home"):
             player.home = ctx.channel
         elif player.home != ctx.channel:
@@ -59,12 +63,14 @@ class Play(commands.Cog):
             )
             return
 
+        # Realizar la búsqueda de la canción o lista usando Wavelink
         tracks = (
             await wavelink.Playable.search(query)
             if query.startswith("https://")
             else await wavelink.Playable.search(query, source="ytsearch")
         )
 
+        # Si no se encontraron canciones, notificar al usuario
         if not tracks:
             await ctx.send(
                 embed=await CustomEmbed.create(
@@ -77,8 +83,8 @@ class Play(commands.Cog):
             )
             return
 
+        # Si el resultado es una playlist, añadir todas las canciones a la cola
         if isinstance(tracks, wavelink.Playlist):
-            # tracks is a playlist...
             added: int = await player.queue.put_wait(tracks)
             await ctx.send(
                 embed=await CustomEmbed.create(
@@ -91,6 +97,7 @@ class Play(commands.Cog):
                 )
             )
         else:
+            # Si es una canción individual, añadirla a la cola y obtener metadatos
             track: wavelink.Playable = tracks[0]
             track.extras = {
                 "author_name": ctx.author.display_name,
@@ -102,6 +109,7 @@ class Play(commands.Cog):
                 track.uri or query, track
             )
 
+            # Si ya se estaba reproduciendo, notificar que se añadió a la cola
             if player.playing:
                 await ctx.send(
                     embed=await CustomEmbed.create(
@@ -114,6 +122,6 @@ class Play(commands.Cog):
                     )
                 )
 
+        # Si el reproductor no está activo, empezar a reproducir inmediatamente
         if not player.playing:
-            # Play now since we aren't playing anything...
             await player.play(player.queue.get())

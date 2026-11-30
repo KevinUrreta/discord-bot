@@ -24,6 +24,7 @@ class Clear(commands.Cog):
 
         :param ctx: Contexto del comando de Discord.
         """
+        # Verificar si el bot está conectado
         if ctx.voice_client is None:
             await ctx.send(
                 embed=await CustomEmbed.create(
@@ -36,6 +37,7 @@ class Clear(commands.Cog):
             return
         player: wavelink.Player = ctx.voice_client
 
+        # Verificar si la cola está vacía
         if player.queue.is_empty:
             await ctx.send(
                 embed=await CustomEmbed.create(
@@ -46,7 +48,9 @@ class Clear(commands.Cog):
                 )
             )
             return
+        # Vaciar la cola
         player.queue.clear()
+        # Confirmar la acción al usuario
         await ctx.send(
             embed=await CustomEmbed.create(
                 ctx,

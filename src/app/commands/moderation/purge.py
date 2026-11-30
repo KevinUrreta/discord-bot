@@ -23,6 +23,7 @@ class Purge(commands.Cog):
         :param ctx: Contexto del mensaje.
         :param amount: Número de mensajes que se eliminarán.
         """
+        # Validar que la cantidad sea mayor a 0
         if amount < 1:
             await ctx.send(
                 embed=await CustomEmbed.create(
@@ -34,7 +35,9 @@ class Purge(commands.Cog):
             )
             return
 
+        # Eliminar el número especificado de mensajes en el canal
         deleted = await ctx.channel.purge(limit=amount)
+        # Notificar el éxito y eliminar el mensaje de confirmación después de 5 segundos
         await ctx.send(
             embed=await CustomEmbed.create(
                 ctx,

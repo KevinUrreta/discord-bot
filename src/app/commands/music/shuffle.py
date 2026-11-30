@@ -23,6 +23,7 @@ class Shuffle(commands.Cog):
 
         :param ctx: Contexto del comando de Discord.
         """
+        # Verificar si el bot está conectado
         if ctx.voice_client is None:
             await ctx.send(
                 embed=await CustomEmbed.create(
@@ -34,6 +35,8 @@ class Shuffle(commands.Cog):
             )
             return
         player: wavelink.Player = ctx.voice_client
+
+        # Verificar si hay suficientes canciones para mezclar
         if player.queue.count < 2:
             await ctx.send(
                 embed=await CustomEmbed.create(
@@ -44,7 +47,9 @@ class Shuffle(commands.Cog):
                 )
             )
             return
+        # Mezclar la cola
         player.queue.shuffle()
+        # Confirmar la mezcla al usuario
         await ctx.send(
             embed=await CustomEmbed.create(
                 ctx,

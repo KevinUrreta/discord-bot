@@ -11,10 +11,12 @@ def has_manage_messages():
     """
 
     async def predicate(ctx) -> bool:
+        # Verificar que el autor sea miembro y tenga el permiso manage_messages
         if (
             not isinstance(ctx.author, discord.Member)
             or not ctx.author.guild_permissions.manage_messages
         ):
+            # Levantar excepción si no tiene permisos necesarios
             raise ManageMessagesRequired()
 
         return True
@@ -29,10 +31,12 @@ def has_manage_guild():
     """
 
     async def predicate(ctx) -> bool:
+        # Verificar que el autor sea miembro y tenga el permiso manage_guild
         if (
             not isinstance(ctx.author, discord.Member)
             or not ctx.author.guild_permissions.manage_guild
         ):
+            # Levantar excepción si no tiene permisos de administración del servidor
             raise ManageGuildRequired()
 
         return True

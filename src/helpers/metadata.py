@@ -24,14 +24,19 @@ async def get_original_info(url: str, track: wavelink.Playable) -> TrackMetadata
     """
 
     def extract():
+        # Configuración de yt_dlp para extracción silenciosa de metadatos
         with yt_dlp.YoutubeDL({"quiet": True, "no_warnings": True}) as ydl:
             try:
+                # Extraer información de la URL sin descargar el archivo
                 return ydl.extract_info(url, download=False) or {}
             except Exception:
+                # Retornar diccionario vacío en caso de error en la extracción
                 return {}
 
+    # Ejecutar la extracción en un hilo separado para no bloquear el bucle de eventos
     info = await asyncio.to_thread(extract)
 
+    # Extraer valores específicos con fallbacks seguros
     title: str = info.get("title") or "Unknown Title"
     views: int = info.get("view_count") or 0
     thumbnail: str = (

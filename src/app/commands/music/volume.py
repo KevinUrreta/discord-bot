@@ -36,6 +36,7 @@ class Volume(commands.Cog):
         if guild is None:
             return
 
+        # Obtener configuración del servidor
         repo = GuildSettingsRepository(self.client.db)
         settings = await repo.read(guild.id)
 
@@ -44,6 +45,7 @@ class Volume(commands.Cog):
 
         current = settings.volume
 
+        # Si no se proporciona volumen, mostrar el actual
         if volume is None:
             await ctx.send(
                 embed=await CustomEmbed.create(
@@ -55,6 +57,7 @@ class Volume(commands.Cog):
                 )
             )
             return
+        # Validar el rango del volumen (1-100)
         if not 1 <= volume <= 100:
             await ctx.send(
                 embed=await CustomEmbed.create(
@@ -65,11 +68,14 @@ class Volume(commands.Cog):
                 )
             )
             return
+        # Ajustar el volumen en el reproductor si está conectado
         if ctx.voice_client is not None:
             player = cast(wavelink.Player, ctx.voice_client)
             await player.set_volume(volume)
 
+        # Guardar el volumen en la base de datos
         await repo.update(guild.id, volume=volume)
+        # Confirmar el cambio al usuario
         await ctx.send(
             embed=await CustomEmbed.create(
                 ctx,

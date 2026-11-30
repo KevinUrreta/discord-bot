@@ -33,53 +33,47 @@ class OnWavelinkTrackEnd(commands.Cog):
         """
         player: wavelink.Player | None = payload.player
 
+        # Validar que existe el reproductor y el canal asociado
         if player is None or player.channel is None:
             return
 
-        # TODO: Revisar el algoritmo de recomendaciones de wavelink.
-        # Actualmente, las recomendaciones pueden basarse en el historial
-        # reciente y no priorizar las últimas canciones solicitadas.
-        # Investigar si conviene utilizar las últimas tres canciones
-        # solicitadas como referencias o, si no es viable, utilizar
-        # la última canción solicitada como semilla de autoplay.
-        # Mantener el comportamiento actual hasta evaluar la solución.
-        # TODO: Revisar la gestión del fin de reproducción.
-        # Comprobar el comportamiento de skip cuando el bucle está activado
-        # y el autoplay desactivado, especialmente si la cola está vacía.
-        # Evitar que queue.loaded se utilice incorrectamente después de
-        # player.skip(force=True), ya que Wavelink puede establecerlo a None.
-        # Verificar también que el autoplay no provoque reproducciones o
-        # mensajes de recomendaciones duplicados.
-
-        guild = player.channel.guild
-
+        guild = player.guild
+        # Verificar si se solicitó detener la música explícitamente
         stop_requested = getattr(player, "stop_requested", False)
 
         if stop_requested:
             player.stop_requested = False
 
+        # Si no se solicitó parar y hay autoplay, dejar que el nodo maneje la siguiente canción
         if not stop_requested and player.autoplay != wavelink.AutoPlayMode.disabled:
             return
 
         queue = player.queue
 
+        # Manejar el modo bucle (loop)
         if not stop_requested and queue.mode == wavelink.QueueMode.loop:
+            # Si hay una pista cargada y el reproductor no está activo, volver a reproducir
             if queue.loaded is not None and not player.playing:
                 await player.play(queue.get())
                 return
 
+            # Desactivar bucle si no hay canción cargada y la cola está vacía
             if queue.loaded is None and queue.is_empty:
                 queue.mode = wavelink.QueueMode.normal
 
+        # Si hay canciones en cola, reproducir la siguiente
         if not stop_requested and not queue.is_empty and not player.playing:
             await player.play(queue.get())
             return
 
+        # Si la cola está vacía, esperar un tiempo antes de desconectar por inactividad
         if queue.is_empty and queue.mode == wavelink.QueueMode.normal:
             text_channel = getattr(player, "home", None)
 
+            # Esperar DELAY segundos antes de comprobar inactividad
             await asyncio.sleep(DELAY)
 
+            # Comprobar si el bot ha empezado a reproducir algo nuevo durante la espera
             if (
                 player.channel is None
                 or player.playing
@@ -89,6 +83,7 @@ class OnWavelinkTrackEnd(commands.Cog):
             ):
                 return
 
+            # Desconectar si el bot sigue inactivo
             await player.disconnect()
 
             if text_channel is None or not isinstance(
@@ -96,6 +91,7 @@ class OnWavelinkTrackEnd(commands.Cog):
             ):
                 return
 
+            # Notificar la desconexión por inactividad
             await text_channel.send(
                 embed=await CustomEmbed.create(
                     guild,

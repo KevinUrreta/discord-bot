@@ -1,11 +1,14 @@
+# Importaciones para tipado genérico y operaciones de base de datos
 from typing import Any, Generic, TypeVar
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.inspection import inspect
 
+# Importar clases base e helper para gestión de sesiones
 from src.infrastructure.database.connection import Base, Database, with_session
 
+# TypeVar genérico para modelos que heredan de Base
 ModelType = TypeVar("ModelType", bound=Base)
 
 

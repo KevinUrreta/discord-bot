@@ -24,6 +24,7 @@ class Stop(commands.Cog):
 
         :param ctx: Contexto del comando de Discord.
         """
+        # Verificar si el bot está conectado
         if ctx.voice_client is None:
             await ctx.send(
                 embed=await CustomEmbed.create(
@@ -35,14 +36,18 @@ class Stop(commands.Cog):
             )
             return
 
+        # Configurar el reproductor para detenerse y limpiar la cola
         player: wavelink.Player = ctx.voice_client
         player.autoplay = wavelink.AutoPlayMode.disabled
         player.stop_requested = player.current is not None
 
+        # Limpiar la cola de canciones
         player.queue.reset()
 
+        # Detener la reproducción actual
         await player.stop()
 
+        # Confirmar la detención al usuario
         await ctx.send(
             embed=await CustomEmbed.create(
                 ctx,

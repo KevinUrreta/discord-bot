@@ -23,6 +23,7 @@ class NowPlaying(commands.Cog):
 
         :param ctx: Contexto del comando de Discord.
         """
+        # Verificar si el bot está conectado
         if ctx.voice_client is None:
             await ctx.send(
                 embed=await CustomEmbed.create(
@@ -34,9 +35,11 @@ class NowPlaying(commands.Cog):
             )
             return
 
+        # Obtener reproductor y la pista actual
         player: wavelink.Player = ctx.voice_client
         track = player.current
 
+        # Verificar si hay algo reproduciéndose
         if track is None:
             await ctx.send(
                 embed=await CustomEmbed.create(
@@ -48,8 +51,10 @@ class NowPlaying(commands.Cog):
             )
             return
 
+        # Obtener metadatos de la pista
         data = await get_original_info(track.uri or "", track)
 
+        # Enviar embed con información de la pista
         await ctx.send(
             embed=await CustomEmbed.create(
                 ctx,

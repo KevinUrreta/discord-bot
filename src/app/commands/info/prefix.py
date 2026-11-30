@@ -29,9 +29,11 @@ class Prefix(commands.Cog):
         :param prefix: Prefijo para cambiar el actual; si está vacío, consulta el vigente.
         """
         guild = ctx.guild
+        # Verificar si el comando se ejecuta en un servidor
         if guild is None:
             return
 
+        # Validar longitud del nuevo prefijo si se proporcionó
         if prefix is not None and not 1 <= len(prefix) <= 10:
             await ctx.send(
                 embed=await CustomEmbed.create(
@@ -43,12 +45,14 @@ class Prefix(commands.Cog):
             )
             return
 
+        # Obtener o inicializar la configuración del servidor en la base de datos
         repo = GuildSettingsRepository(self.client.db)
         settings = await repo.read(guild.id)
         if settings is None:
             settings = await repo.create(guild_id=guild.id)
         current = settings.prefix
 
+        # Si no se pasó un nuevo prefijo, mostrar el prefijo actual
         if prefix is None:
             await ctx.send(
                 embed=await CustomEmbed.create(
@@ -61,6 +65,7 @@ class Prefix(commands.Cog):
             )
             return
 
+        # Actualizar el prefijo en la base de datos y confirmar al usuario
         await repo.update(guild.id, prefix=prefix)
         await ctx.send(
             embed=await CustomEmbed.create(
