@@ -51,6 +51,9 @@
                         <li>
                                 <a class="function" href="#Client.close">close</a>
                         </li>
+                        <li>
+                                <a class="function" href="#Client.on_ready">on_ready</a>
+                        </li>
                 </ul>
 
             </li>
@@ -75,49 +78,68 @@
 
                         <label class="view-source-button" for="mod-client-view-source"><span>View Source</span></label>
 
-                        <div class="pdoc-code codehilite"><pre><span></span><span id="L-1"><a href="#L-1"><span class="linenos"> 1</span></a><span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
-</span><span id="L-2"><a href="#L-2"><span class="linenos"> 2</span></a>
-</span><span id="L-3"><a href="#L-3"><span class="linenos"> 3</span></a><span class="kn">import</span><span class="w"> </span><span class="nn">discord</span>
-</span><span id="L-4"><a href="#L-4"><span class="linenos"> 4</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">discord.ext</span><span class="w"> </span><span class="kn">import</span> <span class="n">commands</span>
-</span><span id="L-5"><a href="#L-5"><span class="linenos"> 5</span></a>
-</span><span id="L-6"><a href="#L-6"><span class="linenos"> 6</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.core.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">Settings</span>
-</span><span id="L-7"><a href="#L-7"><span class="linenos"> 7</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.core.loader</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_module</span>
-</span><span id="L-8"><a href="#L-8"><span class="linenos"> 8</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.helpers.prefix</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_prefix</span>
-</span><span id="L-9"><a href="#L-9"><span class="linenos"> 9</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.infrastructure.database.connection</span><span class="w"> </span><span class="kn">import</span> <span class="n">Database</span>
-</span><span id="L-10"><a href="#L-10"><span class="linenos">10</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.infrastructure.lavalink.connection</span><span class="w"> </span><span class="kn">import</span> <span class="n">Lavalink</span>
-</span><span id="L-11"><a href="#L-11"><span class="linenos">11</span></a>
-</span><span id="L-12"><a href="#L-12"><span class="linenos">12</span></a><span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">"discord"</span><span class="p">)</span>
-</span><span id="L-13"><a href="#L-13"><span class="linenos">13</span></a>
+                        <div class="pdoc-code codehilite"><pre><span></span><span id="L-1"><a href="#L-1"><span class="linenos"> 1</span></a><span class="c1"># Configuración del logging del bot Discord</span>
+</span><span id="L-2"><a href="#L-2"><span class="linenos"> 2</span></a><span class="c1"># Este módulo configura los loggers para salida a consola y archivo</span>
+</span><span id="L-3"><a href="#L-3"><span class="linenos"> 3</span></a><span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+</span><span id="L-4"><a href="#L-4"><span class="linenos"> 4</span></a>
+</span><span id="L-5"><a href="#L-5"><span class="linenos"> 5</span></a><span class="kn">import</span><span class="w"> </span><span class="nn">discord</span>
+</span><span id="L-6"><a href="#L-6"><span class="linenos"> 6</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">discord.ext</span><span class="w"> </span><span class="kn">import</span> <span class="n">commands</span>
+</span><span id="L-7"><a href="#L-7"><span class="linenos"> 7</span></a>
+</span><span id="L-8"><a href="#L-8"><span class="linenos"> 8</span></a><span class="c1"># Importar configuración y utilidades</span>
+</span><span id="L-9"><a href="#L-9"><span class="linenos"> 9</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.core.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">Settings</span>
+</span><span id="L-10"><a href="#L-10"><span class="linenos">10</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.core.loader</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_module</span>
+</span><span id="L-11"><a href="#L-11"><span class="linenos">11</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.helpers.prefix</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_prefix</span>
+</span><span id="L-12"><a href="#L-12"><span class="linenos">12</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.infrastructure.database.connection</span><span class="w"> </span><span class="kn">import</span> <span class="n">Database</span>
+</span><span id="L-13"><a href="#L-13"><span class="linenos">13</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.infrastructure.lavalink.connection</span><span class="w"> </span><span class="kn">import</span> <span class="n">Lavalink</span>
 </span><span id="L-14"><a href="#L-14"><span class="linenos">14</span></a>
-</span><span id="L-15"><a href="#L-15"><span class="linenos">15</span></a><span class="k">class</span><span class="w"> </span><span class="nc">Client</span><span class="p">(</span><span class="n">commands</span><span class="o">.</span><span class="n">Bot</span><span class="p">):</span>
-</span><span id="L-16"><a href="#L-16"><span class="linenos">16</span></a><span class="w">    </span><span class="sd">"""Cliente principal del bot, extendiendo la funcionalidad de commands.Bot.</span>
+</span><span id="L-15"><a href="#L-15"><span class="linenos">15</span></a><span class="c1"># Logger específico para el módulo discord</span>
+</span><span id="L-16"><a href="#L-16"><span class="linenos">16</span></a><span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">"discord"</span><span class="p">)</span>
 </span><span id="L-17"><a href="#L-17"><span class="linenos">17</span></a>
-</span><span id="L-18"><a href="#L-18"><span class="linenos">18</span></a><span class="sd">    Gestiona la conexión a la base de datos, la carga de módulos (Cogs)</span>
-</span><span id="L-19"><a href="#L-19"><span class="linenos">19</span></a><span class="sd">    y la integración con Lavalink.</span>
-</span><span id="L-20"><a href="#L-20"><span class="linenos">20</span></a>
-</span><span id="L-21"><a href="#L-21"><span class="linenos">21</span></a><span class="sd">    :param settings: Configuración de la aplicación.</span>
-</span><span id="L-22"><a href="#L-22"><span class="linenos">22</span></a><span class="sd">    """</span>
-</span><span id="L-23"><a href="#L-23"><span class="linenos">23</span></a>
-</span><span id="L-24"><a href="#L-24"><span class="linenos">24</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">settings</span><span class="p">:</span> <span class="n">Settings</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-</span><span id="L-25"><a href="#L-25"><span class="linenos">25</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">settings</span> <span class="o">=</span> <span class="n">settings</span>
-</span><span id="L-26"><a href="#L-26"><span class="linenos">26</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">db</span> <span class="o">=</span> <span class="n">Database</span><span class="p">(</span><span class="n">url</span><span class="o">=</span><span class="n">settings</span><span class="o">.</span><span class="n">postgres_url</span><span class="p">)</span>
+</span><span id="L-18"><a href="#L-18"><span class="linenos">18</span></a>
+</span><span id="L-19"><a href="#L-19"><span class="linenos">19</span></a><span class="k">class</span><span class="w"> </span><span class="nc">Client</span><span class="p">(</span><span class="n">commands</span><span class="o">.</span><span class="n">Bot</span><span class="p">):</span>
+</span><span id="L-20"><a href="#L-20"><span class="linenos">20</span></a><span class="w">    </span><span class="sd">"""Cliente principal del bot, extendiendo la funcionalidad de commands.Bot.</span>
+</span><span id="L-21"><a href="#L-21"><span class="linenos">21</span></a>
+</span><span id="L-22"><a href="#L-22"><span class="linenos">22</span></a><span class="sd">    Gestiona la conexión a la base de datos, la carga de módulos (Cogs)</span>
+</span><span id="L-23"><a href="#L-23"><span class="linenos">23</span></a><span class="sd">    y la integración con Lavalink.</span>
+</span><span id="L-24"><a href="#L-24"><span class="linenos">24</span></a>
+</span><span id="L-25"><a href="#L-25"><span class="linenos">25</span></a><span class="sd">    :param settings: Configuración de la aplicación.</span>
+</span><span id="L-26"><a href="#L-26"><span class="linenos">26</span></a><span class="sd">    """</span>
 </span><span id="L-27"><a href="#L-27"><span class="linenos">27</span></a>
-</span><span id="L-28"><a href="#L-28"><span class="linenos">28</span></a>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span>
-</span><span id="L-29"><a href="#L-29"><span class="linenos">29</span></a>            <span class="n">command_prefix</span><span class="o">=</span><span class="n">get_prefix</span><span class="p">,</span>
-</span><span id="L-30"><a href="#L-30"><span class="linenos">30</span></a>            <span class="n">intents</span><span class="o">=</span><span class="n">discord</span><span class="o">.</span><span class="n">Intents</span><span class="o">.</span><span class="n">all</span><span class="p">(),</span>
-</span><span id="L-31"><a href="#L-31"><span class="linenos">31</span></a>            <span class="n">enable_debug_events</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-</span><span id="L-32"><a href="#L-32"><span class="linenos">32</span></a>        <span class="p">)</span>
+</span><span id="L-28"><a href="#L-28"><span class="linenos">28</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">settings</span><span class="p">:</span> <span class="n">Settings</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="L-29"><a href="#L-29"><span class="linenos">29</span></a>        <span class="c1"># Guardar referencia a la configuración para uso posterior</span>
+</span><span id="L-30"><a href="#L-30"><span class="linenos">30</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">settings</span> <span class="o">=</span> <span class="n">settings</span>
+</span><span id="L-31"><a href="#L-31"><span class="linenos">31</span></a>        <span class="c1"># Crear instancia de la base de datos con la URL de conexión</span>
+</span><span id="L-32"><a href="#L-32"><span class="linenos">32</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">db</span> <span class="o">=</span> <span class="n">Database</span><span class="p">(</span><span class="n">url</span><span class="o">=</span><span class="n">settings</span><span class="o">.</span><span class="n">postgres_url</span><span class="p">)</span>
 </span><span id="L-33"><a href="#L-33"><span class="linenos">33</span></a>
-</span><span id="L-34"><a href="#L-34"><span class="linenos">34</span></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">setup_hook</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-</span><span id="L-35"><a href="#L-35"><span class="linenos">35</span></a>        <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">db</span><span class="o">.</span><span class="n">create_tables</span><span class="p">()</span>
-</span><span id="L-36"><a href="#L-36"><span class="linenos">36</span></a>        <span class="k">await</span> <span class="n">load_module</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
-</span><span id="L-37"><a href="#L-37"><span class="linenos">37</span></a>        <span class="k">await</span> <span class="n">Lavalink</span><span class="o">.</span><span class="n">connect_lavalink</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
-</span><span id="L-38"><a href="#L-38"><span class="linenos">38</span></a>
-</span><span id="L-39"><a href="#L-39"><span class="linenos">39</span></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">close</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-</span><span id="L-40"><a href="#L-40"><span class="linenos">40</span></a>        <span class="k">try</span><span class="p">:</span>
-</span><span id="L-41"><a href="#L-41"><span class="linenos">41</span></a>            <span class="k">await</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
-</span><span id="L-42"><a href="#L-42"><span class="linenos">42</span></a>        <span class="k">finally</span><span class="p">:</span>
-</span><span id="L-43"><a href="#L-43"><span class="linenos">43</span></a>            <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">db</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</span><span id="L-34"><a href="#L-34"><span class="linenos">34</span></a>        <span class="c1"># Inicializar el bot base con todas las intents habilitadas</span>
+</span><span id="L-35"><a href="#L-35"><span class="linenos">35</span></a>        <span class="c1"># Esto permite recibir todos los eventos de Discord</span>
+</span><span id="L-36"><a href="#L-36"><span class="linenos">36</span></a>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span>
+</span><span id="L-37"><a href="#L-37"><span class="linenos">37</span></a>            <span class="n">command_prefix</span><span class="o">=</span><span class="n">get_prefix</span><span class="p">,</span>  <span class="c1"># Prefijo dinámico basado en guild</span>
+</span><span id="L-38"><a href="#L-38"><span class="linenos">38</span></a>            <span class="n">intents</span><span class="o">=</span><span class="n">discord</span><span class="o">.</span><span class="n">Intents</span><span class="o">.</span><span class="n">all</span><span class="p">(),</span>  <span class="c1"># Todas las intents para capturar eventos</span>
+</span><span id="L-39"><a href="#L-39"><span class="linenos">39</span></a>            <span class="n">enable_debug_events</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>  <span class="c1"># Habilitar eventos de depuración</span>
+</span><span id="L-40"><a href="#L-40"><span class="linenos">40</span></a>        <span class="p">)</span>
+</span><span id="L-41"><a href="#L-41"><span class="linenos">41</span></a>
+</span><span id="L-42"><a href="#L-42"><span class="linenos">42</span></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">setup_hook</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="L-43"><a href="#L-43"><span class="linenos">43</span></a>        <span class="c1"># Crear tablas de la base de datos si no existen</span>
+</span><span id="L-44"><a href="#L-44"><span class="linenos">44</span></a>        <span class="c1"># Esto se ejecuta automáticamente al iniciar el bot</span>
+</span><span id="L-45"><a href="#L-45"><span class="linenos">45</span></a>        <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">db</span><span class="o">.</span><span class="n">create_tables</span><span class="p">()</span>
+</span><span id="L-46"><a href="#L-46"><span class="linenos">46</span></a>        <span class="c1"># Cargar todos los módulos (Cogs) dinámicamente desde app/commands y app/events</span>
+</span><span id="L-47"><a href="#L-47"><span class="linenos">47</span></a>        <span class="k">await</span> <span class="n">load_module</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+</span><span id="L-48"><a href="#L-48"><span class="linenos">48</span></a>        <span class="c1"># Conectar al nodo Lavalink para reproducción de música</span>
+</span><span id="L-49"><a href="#L-49"><span class="linenos">49</span></a>        <span class="k">await</span> <span class="n">Lavalink</span><span class="o">.</span><span class="n">connect_lavalink</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+</span><span id="L-50"><a href="#L-50"><span class="linenos">50</span></a>
+</span><span id="L-51"><a href="#L-51"><span class="linenos">51</span></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">close</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="L-52"><a href="#L-52"><span class="linenos">52</span></a>        <span class="c1"># Cerrar el cliente Discord de manera limpia</span>
+</span><span id="L-53"><a href="#L-53"><span class="linenos">53</span></a>        <span class="k">try</span><span class="p">:</span>
+</span><span id="L-54"><a href="#L-54"><span class="linenos">54</span></a>            <span class="k">await</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</span><span id="L-55"><a href="#L-55"><span class="linenos">55</span></a>        <span class="c1"># Finalmente, cerrar la conexión a la base de datos</span>
+</span><span id="L-56"><a href="#L-56"><span class="linenos">56</span></a>        <span class="k">finally</span><span class="p">:</span>
+</span><span id="L-57"><a href="#L-57"><span class="linenos">57</span></a>            <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">db</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</span><span id="L-58"><a href="#L-58"><span class="linenos">58</span></a>
+</span><span id="L-59"><a href="#L-59"><span class="linenos">59</span></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">on_ready</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="L-60"><a href="#L-60"><span class="linenos">60</span></a>        <span class="c1"># Evento disparado cuando el bot se conecta correctamente a Discord</span>
+</span><span id="L-61"><a href="#L-61"><span class="linenos">61</span></a>        <span class="c1"># Imprime el nombre del bot y el número discriminator</span>
+</span><span id="L-62"><a href="#L-62"><span class="linenos">62</span></a>        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Logged in as </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">user</span><span class="si">}</span><span class="s2">#</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">discriminator</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </span></pre></div>
 
 
@@ -145,35 +167,50 @@
 
     </div>
     <a class="headerlink" href="#Client"></a>
-            <div class="pdoc-code codehilite"><pre><span></span><span id="Client-16"><a href="#Client-16"><span class="linenos">16</span></a><span class="k">class</span><span class="w"> </span><span class="nc">Client</span><span class="p">(</span><span class="n">commands</span><span class="o">.</span><span class="n">Bot</span><span class="p">):</span>
-</span><span id="Client-17"><a href="#Client-17"><span class="linenos">17</span></a><span class="w">    </span><span class="sd">"""Cliente principal del bot, extendiendo la funcionalidad de commands.Bot.</span>
-</span><span id="Client-18"><a href="#Client-18"><span class="linenos">18</span></a>
-</span><span id="Client-19"><a href="#Client-19"><span class="linenos">19</span></a><span class="sd">    Gestiona la conexión a la base de datos, la carga de módulos (Cogs)</span>
-</span><span id="Client-20"><a href="#Client-20"><span class="linenos">20</span></a><span class="sd">    y la integración con Lavalink.</span>
-</span><span id="Client-21"><a href="#Client-21"><span class="linenos">21</span></a>
-</span><span id="Client-22"><a href="#Client-22"><span class="linenos">22</span></a><span class="sd">    :param settings: Configuración de la aplicación.</span>
-</span><span id="Client-23"><a href="#Client-23"><span class="linenos">23</span></a><span class="sd">    """</span>
-</span><span id="Client-24"><a href="#Client-24"><span class="linenos">24</span></a>
-</span><span id="Client-25"><a href="#Client-25"><span class="linenos">25</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">settings</span><span class="p">:</span> <span class="n">Settings</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-</span><span id="Client-26"><a href="#Client-26"><span class="linenos">26</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">settings</span> <span class="o">=</span> <span class="n">settings</span>
-</span><span id="Client-27"><a href="#Client-27"><span class="linenos">27</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">db</span> <span class="o">=</span> <span class="n">Database</span><span class="p">(</span><span class="n">url</span><span class="o">=</span><span class="n">settings</span><span class="o">.</span><span class="n">postgres_url</span><span class="p">)</span>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="Client-20"><a href="#Client-20"><span class="linenos">20</span></a><span class="k">class</span><span class="w"> </span><span class="nc">Client</span><span class="p">(</span><span class="n">commands</span><span class="o">.</span><span class="n">Bot</span><span class="p">):</span>
+</span><span id="Client-21"><a href="#Client-21"><span class="linenos">21</span></a><span class="w">    </span><span class="sd">"""Cliente principal del bot, extendiendo la funcionalidad de commands.Bot.</span>
+</span><span id="Client-22"><a href="#Client-22"><span class="linenos">22</span></a>
+</span><span id="Client-23"><a href="#Client-23"><span class="linenos">23</span></a><span class="sd">    Gestiona la conexión a la base de datos, la carga de módulos (Cogs)</span>
+</span><span id="Client-24"><a href="#Client-24"><span class="linenos">24</span></a><span class="sd">    y la integración con Lavalink.</span>
+</span><span id="Client-25"><a href="#Client-25"><span class="linenos">25</span></a>
+</span><span id="Client-26"><a href="#Client-26"><span class="linenos">26</span></a><span class="sd">    :param settings: Configuración de la aplicación.</span>
+</span><span id="Client-27"><a href="#Client-27"><span class="linenos">27</span></a><span class="sd">    """</span>
 </span><span id="Client-28"><a href="#Client-28"><span class="linenos">28</span></a>
-</span><span id="Client-29"><a href="#Client-29"><span class="linenos">29</span></a>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span>
-</span><span id="Client-30"><a href="#Client-30"><span class="linenos">30</span></a>            <span class="n">command_prefix</span><span class="o">=</span><span class="n">get_prefix</span><span class="p">,</span>
-</span><span id="Client-31"><a href="#Client-31"><span class="linenos">31</span></a>            <span class="n">intents</span><span class="o">=</span><span class="n">discord</span><span class="o">.</span><span class="n">Intents</span><span class="o">.</span><span class="n">all</span><span class="p">(),</span>
-</span><span id="Client-32"><a href="#Client-32"><span class="linenos">32</span></a>            <span class="n">enable_debug_events</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-</span><span id="Client-33"><a href="#Client-33"><span class="linenos">33</span></a>        <span class="p">)</span>
+</span><span id="Client-29"><a href="#Client-29"><span class="linenos">29</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">settings</span><span class="p">:</span> <span class="n">Settings</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="Client-30"><a href="#Client-30"><span class="linenos">30</span></a>        <span class="c1"># Guardar referencia a la configuración para uso posterior</span>
+</span><span id="Client-31"><a href="#Client-31"><span class="linenos">31</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">settings</span> <span class="o">=</span> <span class="n">settings</span>
+</span><span id="Client-32"><a href="#Client-32"><span class="linenos">32</span></a>        <span class="c1"># Crear instancia de la base de datos con la URL de conexión</span>
+</span><span id="Client-33"><a href="#Client-33"><span class="linenos">33</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">db</span> <span class="o">=</span> <span class="n">Database</span><span class="p">(</span><span class="n">url</span><span class="o">=</span><span class="n">settings</span><span class="o">.</span><span class="n">postgres_url</span><span class="p">)</span>
 </span><span id="Client-34"><a href="#Client-34"><span class="linenos">34</span></a>
-</span><span id="Client-35"><a href="#Client-35"><span class="linenos">35</span></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">setup_hook</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-</span><span id="Client-36"><a href="#Client-36"><span class="linenos">36</span></a>        <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">db</span><span class="o">.</span><span class="n">create_tables</span><span class="p">()</span>
-</span><span id="Client-37"><a href="#Client-37"><span class="linenos">37</span></a>        <span class="k">await</span> <span class="n">load_module</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
-</span><span id="Client-38"><a href="#Client-38"><span class="linenos">38</span></a>        <span class="k">await</span> <span class="n">Lavalink</span><span class="o">.</span><span class="n">connect_lavalink</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
-</span><span id="Client-39"><a href="#Client-39"><span class="linenos">39</span></a>
-</span><span id="Client-40"><a href="#Client-40"><span class="linenos">40</span></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">close</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-</span><span id="Client-41"><a href="#Client-41"><span class="linenos">41</span></a>        <span class="k">try</span><span class="p">:</span>
-</span><span id="Client-42"><a href="#Client-42"><span class="linenos">42</span></a>            <span class="k">await</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
-</span><span id="Client-43"><a href="#Client-43"><span class="linenos">43</span></a>        <span class="k">finally</span><span class="p">:</span>
-</span><span id="Client-44"><a href="#Client-44"><span class="linenos">44</span></a>            <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">db</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</span><span id="Client-35"><a href="#Client-35"><span class="linenos">35</span></a>        <span class="c1"># Inicializar el bot base con todas las intents habilitadas</span>
+</span><span id="Client-36"><a href="#Client-36"><span class="linenos">36</span></a>        <span class="c1"># Esto permite recibir todos los eventos de Discord</span>
+</span><span id="Client-37"><a href="#Client-37"><span class="linenos">37</span></a>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span>
+</span><span id="Client-38"><a href="#Client-38"><span class="linenos">38</span></a>            <span class="n">command_prefix</span><span class="o">=</span><span class="n">get_prefix</span><span class="p">,</span>  <span class="c1"># Prefijo dinámico basado en guild</span>
+</span><span id="Client-39"><a href="#Client-39"><span class="linenos">39</span></a>            <span class="n">intents</span><span class="o">=</span><span class="n">discord</span><span class="o">.</span><span class="n">Intents</span><span class="o">.</span><span class="n">all</span><span class="p">(),</span>  <span class="c1"># Todas las intents para capturar eventos</span>
+</span><span id="Client-40"><a href="#Client-40"><span class="linenos">40</span></a>            <span class="n">enable_debug_events</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>  <span class="c1"># Habilitar eventos de depuración</span>
+</span><span id="Client-41"><a href="#Client-41"><span class="linenos">41</span></a>        <span class="p">)</span>
+</span><span id="Client-42"><a href="#Client-42"><span class="linenos">42</span></a>
+</span><span id="Client-43"><a href="#Client-43"><span class="linenos">43</span></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">setup_hook</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="Client-44"><a href="#Client-44"><span class="linenos">44</span></a>        <span class="c1"># Crear tablas de la base de datos si no existen</span>
+</span><span id="Client-45"><a href="#Client-45"><span class="linenos">45</span></a>        <span class="c1"># Esto se ejecuta automáticamente al iniciar el bot</span>
+</span><span id="Client-46"><a href="#Client-46"><span class="linenos">46</span></a>        <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">db</span><span class="o">.</span><span class="n">create_tables</span><span class="p">()</span>
+</span><span id="Client-47"><a href="#Client-47"><span class="linenos">47</span></a>        <span class="c1"># Cargar todos los módulos (Cogs) dinámicamente desde app/commands y app/events</span>
+</span><span id="Client-48"><a href="#Client-48"><span class="linenos">48</span></a>        <span class="k">await</span> <span class="n">load_module</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+</span><span id="Client-49"><a href="#Client-49"><span class="linenos">49</span></a>        <span class="c1"># Conectar al nodo Lavalink para reproducción de música</span>
+</span><span id="Client-50"><a href="#Client-50"><span class="linenos">50</span></a>        <span class="k">await</span> <span class="n">Lavalink</span><span class="o">.</span><span class="n">connect_lavalink</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+</span><span id="Client-51"><a href="#Client-51"><span class="linenos">51</span></a>
+</span><span id="Client-52"><a href="#Client-52"><span class="linenos">52</span></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">close</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="Client-53"><a href="#Client-53"><span class="linenos">53</span></a>        <span class="c1"># Cerrar el cliente Discord de manera limpia</span>
+</span><span id="Client-54"><a href="#Client-54"><span class="linenos">54</span></a>        <span class="k">try</span><span class="p">:</span>
+</span><span id="Client-55"><a href="#Client-55"><span class="linenos">55</span></a>            <span class="k">await</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</span><span id="Client-56"><a href="#Client-56"><span class="linenos">56</span></a>        <span class="c1"># Finalmente, cerrar la conexión a la base de datos</span>
+</span><span id="Client-57"><a href="#Client-57"><span class="linenos">57</span></a>        <span class="k">finally</span><span class="p">:</span>
+</span><span id="Client-58"><a href="#Client-58"><span class="linenos">58</span></a>            <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">db</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</span><span id="Client-59"><a href="#Client-59"><span class="linenos">59</span></a>
+</span><span id="Client-60"><a href="#Client-60"><span class="linenos">60</span></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">on_ready</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="Client-61"><a href="#Client-61"><span class="linenos">61</span></a>        <span class="c1"># Evento disparado cuando el bot se conecta correctamente a Discord</span>
+</span><span id="Client-62"><a href="#Client-62"><span class="linenos">62</span></a>        <span class="c1"># Imprime el nombre del bot y el número discriminator</span>
+</span><span id="Client-63"><a href="#Client-63"><span class="linenos">63</span></a>        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Logged in as </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">user</span><span class="si">}</span><span class="s2">#</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">discriminator</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </span></pre></div>
 
 
@@ -200,15 +237,19 @@ y la integración con Lavalink.</p>
 
     </div>
     <a class="headerlink" href="#Client.__init__"></a>
-            <div class="pdoc-code codehilite"><pre><span></span><span id="Client.__init__-25"><a href="#Client.__init__-25"><span class="linenos">25</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">settings</span><span class="p">:</span> <span class="n">Settings</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-</span><span id="Client.__init__-26"><a href="#Client.__init__-26"><span class="linenos">26</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">settings</span> <span class="o">=</span> <span class="n">settings</span>
-</span><span id="Client.__init__-27"><a href="#Client.__init__-27"><span class="linenos">27</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">db</span> <span class="o">=</span> <span class="n">Database</span><span class="p">(</span><span class="n">url</span><span class="o">=</span><span class="n">settings</span><span class="o">.</span><span class="n">postgres_url</span><span class="p">)</span>
-</span><span id="Client.__init__-28"><a href="#Client.__init__-28"><span class="linenos">28</span></a>
-</span><span id="Client.__init__-29"><a href="#Client.__init__-29"><span class="linenos">29</span></a>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span>
-</span><span id="Client.__init__-30"><a href="#Client.__init__-30"><span class="linenos">30</span></a>            <span class="n">command_prefix</span><span class="o">=</span><span class="n">get_prefix</span><span class="p">,</span>
-</span><span id="Client.__init__-31"><a href="#Client.__init__-31"><span class="linenos">31</span></a>            <span class="n">intents</span><span class="o">=</span><span class="n">discord</span><span class="o">.</span><span class="n">Intents</span><span class="o">.</span><span class="n">all</span><span class="p">(),</span>
-</span><span id="Client.__init__-32"><a href="#Client.__init__-32"><span class="linenos">32</span></a>            <span class="n">enable_debug_events</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-</span><span id="Client.__init__-33"><a href="#Client.__init__-33"><span class="linenos">33</span></a>        <span class="p">)</span>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="Client.__init__-29"><a href="#Client.__init__-29"><span class="linenos">29</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">settings</span><span class="p">:</span> <span class="n">Settings</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="Client.__init__-30"><a href="#Client.__init__-30"><span class="linenos">30</span></a>        <span class="c1"># Guardar referencia a la configuración para uso posterior</span>
+</span><span id="Client.__init__-31"><a href="#Client.__init__-31"><span class="linenos">31</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">settings</span> <span class="o">=</span> <span class="n">settings</span>
+</span><span id="Client.__init__-32"><a href="#Client.__init__-32"><span class="linenos">32</span></a>        <span class="c1"># Crear instancia de la base de datos con la URL de conexión</span>
+</span><span id="Client.__init__-33"><a href="#Client.__init__-33"><span class="linenos">33</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">db</span> <span class="o">=</span> <span class="n">Database</span><span class="p">(</span><span class="n">url</span><span class="o">=</span><span class="n">settings</span><span class="o">.</span><span class="n">postgres_url</span><span class="p">)</span>
+</span><span id="Client.__init__-34"><a href="#Client.__init__-34"><span class="linenos">34</span></a>
+</span><span id="Client.__init__-35"><a href="#Client.__init__-35"><span class="linenos">35</span></a>        <span class="c1"># Inicializar el bot base con todas las intents habilitadas</span>
+</span><span id="Client.__init__-36"><a href="#Client.__init__-36"><span class="linenos">36</span></a>        <span class="c1"># Esto permite recibir todos los eventos de Discord</span>
+</span><span id="Client.__init__-37"><a href="#Client.__init__-37"><span class="linenos">37</span></a>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span>
+</span><span id="Client.__init__-38"><a href="#Client.__init__-38"><span class="linenos">38</span></a>            <span class="n">command_prefix</span><span class="o">=</span><span class="n">get_prefix</span><span class="p">,</span>  <span class="c1"># Prefijo dinámico basado en guild</span>
+</span><span id="Client.__init__-39"><a href="#Client.__init__-39"><span class="linenos">39</span></a>            <span class="n">intents</span><span class="o">=</span><span class="n">discord</span><span class="o">.</span><span class="n">Intents</span><span class="o">.</span><span class="n">all</span><span class="p">(),</span>  <span class="c1"># Todas las intents para capturar eventos</span>
+</span><span id="Client.__init__-40"><a href="#Client.__init__-40"><span class="linenos">40</span></a>            <span class="n">enable_debug_events</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>  <span class="c1"># Habilitar eventos de depuración</span>
+</span><span id="Client.__init__-41"><a href="#Client.__init__-41"><span class="linenos">41</span></a>        <span class="p">)</span>
 </span></pre></div>
 
 
@@ -248,10 +289,14 @@ y la integración con Lavalink.</p>
 
     </div>
     <a class="headerlink" href="#Client.setup_hook"></a>
-            <div class="pdoc-code codehilite"><pre><span></span><span id="Client.setup_hook-35"><a href="#Client.setup_hook-35"><span class="linenos">35</span></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">setup_hook</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-</span><span id="Client.setup_hook-36"><a href="#Client.setup_hook-36"><span class="linenos">36</span></a>        <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">db</span><span class="o">.</span><span class="n">create_tables</span><span class="p">()</span>
-</span><span id="Client.setup_hook-37"><a href="#Client.setup_hook-37"><span class="linenos">37</span></a>        <span class="k">await</span> <span class="n">load_module</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
-</span><span id="Client.setup_hook-38"><a href="#Client.setup_hook-38"><span class="linenos">38</span></a>        <span class="k">await</span> <span class="n">Lavalink</span><span class="o">.</span><span class="n">connect_lavalink</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="Client.setup_hook-43"><a href="#Client.setup_hook-43"><span class="linenos">43</span></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">setup_hook</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="Client.setup_hook-44"><a href="#Client.setup_hook-44"><span class="linenos">44</span></a>        <span class="c1"># Crear tablas de la base de datos si no existen</span>
+</span><span id="Client.setup_hook-45"><a href="#Client.setup_hook-45"><span class="linenos">45</span></a>        <span class="c1"># Esto se ejecuta automáticamente al iniciar el bot</span>
+</span><span id="Client.setup_hook-46"><a href="#Client.setup_hook-46"><span class="linenos">46</span></a>        <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">db</span><span class="o">.</span><span class="n">create_tables</span><span class="p">()</span>
+</span><span id="Client.setup_hook-47"><a href="#Client.setup_hook-47"><span class="linenos">47</span></a>        <span class="c1"># Cargar todos los módulos (Cogs) dinámicamente desde app/commands y app/events</span>
+</span><span id="Client.setup_hook-48"><a href="#Client.setup_hook-48"><span class="linenos">48</span></a>        <span class="k">await</span> <span class="n">load_module</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+</span><span id="Client.setup_hook-49"><a href="#Client.setup_hook-49"><span class="linenos">49</span></a>        <span class="c1"># Conectar al nodo Lavalink para reproducción de música</span>
+</span><span id="Client.setup_hook-50"><a href="#Client.setup_hook-50"><span class="linenos">50</span></a>        <span class="k">await</span> <span class="n">Lavalink</span><span class="o">.</span><span class="n">connect_lavalink</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
 </span></pre></div>
 
 
@@ -290,11 +335,13 @@ like <code><a href="#Client.wait_for">wait_for()</a></code> and <code><a href="#
 
     </div>
     <a class="headerlink" href="#Client.close"></a>
-            <div class="pdoc-code codehilite"><pre><span></span><span id="Client.close-40"><a href="#Client.close-40"><span class="linenos">40</span></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">close</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-</span><span id="Client.close-41"><a href="#Client.close-41"><span class="linenos">41</span></a>        <span class="k">try</span><span class="p">:</span>
-</span><span id="Client.close-42"><a href="#Client.close-42"><span class="linenos">42</span></a>            <span class="k">await</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
-</span><span id="Client.close-43"><a href="#Client.close-43"><span class="linenos">43</span></a>        <span class="k">finally</span><span class="p">:</span>
-</span><span id="Client.close-44"><a href="#Client.close-44"><span class="linenos">44</span></a>            <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">db</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="Client.close-52"><a href="#Client.close-52"><span class="linenos">52</span></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">close</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="Client.close-53"><a href="#Client.close-53"><span class="linenos">53</span></a>        <span class="c1"># Cerrar el cliente Discord de manera limpia</span>
+</span><span id="Client.close-54"><a href="#Client.close-54"><span class="linenos">54</span></a>        <span class="k">try</span><span class="p">:</span>
+</span><span id="Client.close-55"><a href="#Client.close-55"><span class="linenos">55</span></a>            <span class="k">await</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</span><span id="Client.close-56"><a href="#Client.close-56"><span class="linenos">56</span></a>        <span class="c1"># Finalmente, cerrar la conexión a la base de datos</span>
+</span><span id="Client.close-57"><a href="#Client.close-57"><span class="linenos">57</span></a>        <span class="k">finally</span><span class="p">:</span>
+</span><span id="Client.close-58"><a href="#Client.close-58"><span class="linenos">58</span></a>            <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">db</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
 </span></pre></div>
 
 
@@ -303,6 +350,27 @@ like <code><a href="#Client.wait_for">wait_for()</a></code> and <code><a href="#
 <p>Closes the connection to Discord.</p>
 </div>
 
+
+                            </div>
+                            <div id="Client.on_ready" class="classattr">
+                                        <input id="Client.on_ready-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+            
+        <span class="def">async def</span>
+        <span class="name">on_ready</span><span class="signature pdoc-code condensed">(<span class="param"><span class="bp">self</span></span><span class="return-annotation">) -> <span class="kc">None</span>:</span></span>
+
+                <label class="view-source-button" for="Client.on_ready-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#Client.on_ready"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="Client.on_ready-60"><a href="#Client.on_ready-60"><span class="linenos">60</span></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">on_ready</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="Client.on_ready-61"><a href="#Client.on_ready-61"><span class="linenos">61</span></a>        <span class="c1"># Evento disparado cuando el bot se conecta correctamente a Discord</span>
+</span><span id="Client.on_ready-62"><a href="#Client.on_ready-62"><span class="linenos">62</span></a>        <span class="c1"># Imprime el nombre del bot y el número discriminator</span>
+</span><span id="Client.on_ready-63"><a href="#Client.on_ready-63"><span class="linenos">63</span></a>        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Logged in as </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">user</span><span class="si">}</span><span class="s2">#</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">discriminator</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span></pre></div>
+
+
+    
 
                             </div>
                 </section>

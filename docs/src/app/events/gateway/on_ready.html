@@ -69,26 +69,34 @@
 
                         <label class="view-source-button" for="mod-on_ready-view-source"><span>View Source</span></label>
 
-                        <div class="pdoc-code codehilite"><pre><span></span><span id="L-1"><a href="#L-1"><span class="linenos"> 1</span></a><span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
-</span><span id="L-2"><a href="#L-2"><span class="linenos"> 2</span></a>
-</span><span id="L-3"><a href="#L-3"><span class="linenos"> 3</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">discord.ext</span><span class="w"> </span><span class="kn">import</span> <span class="n">commands</span>
-</span><span id="L-4"><a href="#L-4"><span class="linenos"> 4</span></a>
-</span><span id="L-5"><a href="#L-5"><span class="linenos"> 5</span></a><span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">"discord"</span><span class="p">)</span>
-</span><span id="L-6"><a href="#L-6"><span class="linenos"> 6</span></a>
-</span><span id="L-7"><a href="#L-7"><span class="linenos"> 7</span></a>
-</span><span id="L-8"><a href="#L-8"><span class="linenos"> 8</span></a><span class="k">class</span><span class="w"> </span><span class="nc">OnReady</span><span class="p">(</span><span class="n">commands</span><span class="o">.</span><span class="n">Cog</span><span class="p">):</span>
-</span><span id="L-9"><a href="#L-9"><span class="linenos"> 9</span></a><span class="w">    </span><span class="sd">"""Registra que el bot terminó de inicializarse y está listo para operar.</span>
-</span><span id="L-10"><a href="#L-10"><span class="linenos">10</span></a>
-</span><span id="L-11"><a href="#L-11"><span class="linenos">11</span></a><span class="sd">    :param client: Instancia del cliente principal del bot.</span>
-</span><span id="L-12"><a href="#L-12"><span class="linenos">12</span></a><span class="sd">    """</span>
-</span><span id="L-13"><a href="#L-13"><span class="linenos">13</span></a>
-</span><span id="L-14"><a href="#L-14"><span class="linenos">14</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">client</span><span class="p">):</span>
-</span><span id="L-15"><a href="#L-15"><span class="linenos">15</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">client</span> <span class="o">=</span> <span class="n">client</span>
+                        <div class="pdoc-code codehilite"><pre><span></span><span id="L-1"><a href="#L-1"><span class="linenos"> 1</span></a><span class="c1"># Importaciones para logging y manejo de eventos de Discord</span>
+</span><span id="L-2"><a href="#L-2"><span class="linenos"> 2</span></a><span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+</span><span id="L-3"><a href="#L-3"><span class="linenos"> 3</span></a>
+</span><span id="L-4"><a href="#L-4"><span class="linenos"> 4</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">discord.ext</span><span class="w"> </span><span class="kn">import</span> <span class="n">commands</span>
+</span><span id="L-5"><a href="#L-5"><span class="linenos"> 5</span></a>
+</span><span id="L-6"><a href="#L-6"><span class="linenos"> 6</span></a><span class="c1"># Logger específico para mensajes del módulo</span>
+</span><span id="L-7"><a href="#L-7"><span class="linenos"> 7</span></a><span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">"discord"</span><span class="p">)</span>
+</span><span id="L-8"><a href="#L-8"><span class="linenos"> 8</span></a>
+</span><span id="L-9"><a href="#L-9"><span class="linenos"> 9</span></a>
+</span><span id="L-10"><a href="#L-10"><span class="linenos">10</span></a><span class="k">class</span><span class="w"> </span><span class="nc">OnReady</span><span class="p">(</span><span class="n">commands</span><span class="o">.</span><span class="n">Cog</span><span class="p">):</span>
+</span><span id="L-11"><a href="#L-11"><span class="linenos">11</span></a><span class="w">    </span><span class="sd">"""Registra que el bot terminó de inicializarse y está listo para operar.</span>
+</span><span id="L-12"><a href="#L-12"><span class="linenos">12</span></a>
+</span><span id="L-13"><a href="#L-13"><span class="linenos">13</span></a><span class="sd">    Este evento es disparado una vez cuando el bot se conecta correctamente</span>
+</span><span id="L-14"><a href="#L-14"><span class="linenos">14</span></a><span class="sd">    a Discord y ha cargado todos los Cogs necesarios.</span>
+</span><span id="L-15"><a href="#L-15"><span class="linenos">15</span></a><span class="sd">    """</span>
 </span><span id="L-16"><a href="#L-16"><span class="linenos">16</span></a>
-</span><span id="L-17"><a href="#L-17"><span class="linenos">17</span></a>    <span class="nd">@commands</span><span class="o">.</span><span class="n">Cog</span><span class="o">.</span><span class="n">listener</span><span class="p">()</span>
-</span><span id="L-18"><a href="#L-18"><span class="linenos">18</span></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">on_ready</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-</span><span id="L-19"><a href="#L-19"><span class="linenos">19</span></a><span class="w">        </span><span class="sd">"""Registra que el bot se inicializó correctamente y está listo para operar."""</span>
-</span><span id="L-20"><a href="#L-20"><span class="linenos">20</span></a>        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Bot initialized successfully and ready to operate"</span><span class="p">)</span>
+</span><span id="L-17"><a href="#L-17"><span class="linenos">17</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">client</span><span class="p">):</span>
+</span><span id="L-18"><a href="#L-18"><span class="linenos">18</span></a>        <span class="c1"># Guardar referencia al cliente principal</span>
+</span><span id="L-19"><a href="#L-19"><span class="linenos">19</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">client</span> <span class="o">=</span> <span class="n">client</span>
+</span><span id="L-20"><a href="#L-20"><span class="linenos">20</span></a>
+</span><span id="L-21"><a href="#L-21"><span class="linenos">21</span></a>    <span class="nd">@commands</span><span class="o">.</span><span class="n">Cog</span><span class="o">.</span><span class="n">listener</span><span class="p">()</span>
+</span><span id="L-22"><a href="#L-22"><span class="linenos">22</span></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">on_ready</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span id="L-23"><a href="#L-23"><span class="linenos">23</span></a><span class="w">        </span><span class="sd">"""EventHandler disparado cuando el bot está listo para recibir comandos y eventos.</span>
+</span><span id="L-24"><a href="#L-24"><span class="linenos">24</span></a>
+</span><span id="L-25"><a href="#L-25"><span class="linenos">25</span></a><span class="sd">        Imprime un mensaje de log indicando que la conexión fue exitosa.</span>
+</span><span id="L-26"><a href="#L-26"><span class="linenos">26</span></a><span class="sd">        Este es un punto de verificación importante para monitorear.</span>
+</span><span id="L-27"><a href="#L-27"><span class="linenos">27</span></a><span class="sd">        """</span>
+</span><span id="L-28"><a href="#L-28"><span class="linenos">28</span></a>        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Bot initialized successfully and ready to operate"</span><span class="p">)</span>
 </span></pre></div>
 
 
@@ -116,29 +124,32 @@
 
     </div>
     <a class="headerlink" href="#OnReady"></a>
-            <div class="pdoc-code codehilite"><pre><span></span><span id="OnReady-9"><a href="#OnReady-9"><span class="linenos"> 9</span></a><span class="k">class</span><span class="w"> </span><span class="nc">OnReady</span><span class="p">(</span><span class="n">commands</span><span class="o">.</span><span class="n">Cog</span><span class="p">):</span>
-</span><span id="OnReady-10"><a href="#OnReady-10"><span class="linenos">10</span></a><span class="w">    </span><span class="sd">"""Registra que el bot terminó de inicializarse y está listo para operar.</span>
-</span><span id="OnReady-11"><a href="#OnReady-11"><span class="linenos">11</span></a>
-</span><span id="OnReady-12"><a href="#OnReady-12"><span class="linenos">12</span></a><span class="sd">    :param client: Instancia del cliente principal del bot.</span>
-</span><span id="OnReady-13"><a href="#OnReady-13"><span class="linenos">13</span></a><span class="sd">    """</span>
-</span><span id="OnReady-14"><a href="#OnReady-14"><span class="linenos">14</span></a>
-</span><span id="OnReady-15"><a href="#OnReady-15"><span class="linenos">15</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">client</span><span class="p">):</span>
-</span><span id="OnReady-16"><a href="#OnReady-16"><span class="linenos">16</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">client</span> <span class="o">=</span> <span class="n">client</span>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="OnReady-11"><a href="#OnReady-11"><span class="linenos">11</span></a><span class="k">class</span><span class="w"> </span><span class="nc">OnReady</span><span class="p">(</span><span class="n">commands</span><span class="o">.</span><span class="n">Cog</span><span class="p">):</span>
+</span><span id="OnReady-12"><a href="#OnReady-12"><span class="linenos">12</span></a><span class="w">    </span><span class="sd">"""Registra que el bot terminó de inicializarse y está listo para operar.</span>
+</span><span id="OnReady-13"><a href="#OnReady-13"><span class="linenos">13</span></a>
+</span><span id="OnReady-14"><a href="#OnReady-14"><span class="linenos">14</span></a><span class="sd">    Este evento es disparado una vez cuando el bot se conecta correctamente</span>
+</span><span id="OnReady-15"><a href="#OnReady-15"><span class="linenos">15</span></a><span class="sd">    a Discord y ha cargado todos los Cogs necesarios.</span>
+</span><span id="OnReady-16"><a href="#OnReady-16"><span class="linenos">16</span></a><span class="sd">    """</span>
 </span><span id="OnReady-17"><a href="#OnReady-17"><span class="linenos">17</span></a>
-</span><span id="OnReady-18"><a href="#OnReady-18"><span class="linenos">18</span></a>    <span class="nd">@commands</span><span class="o">.</span><span class="n">Cog</span><span class="o">.</span><span class="n">listener</span><span class="p">()</span>
-</span><span id="OnReady-19"><a href="#OnReady-19"><span class="linenos">19</span></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">on_ready</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-</span><span id="OnReady-20"><a href="#OnReady-20"><span class="linenos">20</span></a><span class="w">        </span><span class="sd">"""Registra que el bot se inicializó correctamente y está listo para operar."""</span>
-</span><span id="OnReady-21"><a href="#OnReady-21"><span class="linenos">21</span></a>        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Bot initialized successfully and ready to operate"</span><span class="p">)</span>
+</span><span id="OnReady-18"><a href="#OnReady-18"><span class="linenos">18</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">client</span><span class="p">):</span>
+</span><span id="OnReady-19"><a href="#OnReady-19"><span class="linenos">19</span></a>        <span class="c1"># Guardar referencia al cliente principal</span>
+</span><span id="OnReady-20"><a href="#OnReady-20"><span class="linenos">20</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">client</span> <span class="o">=</span> <span class="n">client</span>
+</span><span id="OnReady-21"><a href="#OnReady-21"><span class="linenos">21</span></a>
+</span><span id="OnReady-22"><a href="#OnReady-22"><span class="linenos">22</span></a>    <span class="nd">@commands</span><span class="o">.</span><span class="n">Cog</span><span class="o">.</span><span class="n">listener</span><span class="p">()</span>
+</span><span id="OnReady-23"><a href="#OnReady-23"><span class="linenos">23</span></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">on_ready</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span id="OnReady-24"><a href="#OnReady-24"><span class="linenos">24</span></a><span class="w">        </span><span class="sd">"""EventHandler disparado cuando el bot está listo para recibir comandos y eventos.</span>
+</span><span id="OnReady-25"><a href="#OnReady-25"><span class="linenos">25</span></a>
+</span><span id="OnReady-26"><a href="#OnReady-26"><span class="linenos">26</span></a><span class="sd">        Imprime un mensaje de log indicando que la conexión fue exitosa.</span>
+</span><span id="OnReady-27"><a href="#OnReady-27"><span class="linenos">27</span></a><span class="sd">        Este es un punto de verificación importante para monitorear.</span>
+</span><span id="OnReady-28"><a href="#OnReady-28"><span class="linenos">28</span></a><span class="sd">        """</span>
+</span><span id="OnReady-29"><a href="#OnReady-29"><span class="linenos">29</span></a>        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Bot initialized successfully and ready to operate"</span><span class="p">)</span>
 </span></pre></div>
 
 
             <div class="docstring"><p>Registra que el bot terminó de inicializarse y está listo para operar.</p>
 
-<h6 id="parameters">Parameters</h6>
-
-<ul>
-<li><strong>client</strong>:  Instancia del cliente principal del bot.</li>
-</ul>
+<p>Este evento es disparado una vez cuando el bot se conecta correctamente
+a Discord y ha cargado todos los Cogs necesarios.</p>
 </div>
 
 
@@ -152,8 +163,9 @@
 
     </div>
     <a class="headerlink" href="#OnReady.__init__"></a>
-            <div class="pdoc-code codehilite"><pre><span></span><span id="OnReady.__init__-15"><a href="#OnReady.__init__-15"><span class="linenos">15</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">client</span><span class="p">):</span>
-</span><span id="OnReady.__init__-16"><a href="#OnReady.__init__-16"><span class="linenos">16</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">client</span> <span class="o">=</span> <span class="n">client</span>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="OnReady.__init__-18"><a href="#OnReady.__init__-18"><span class="linenos">18</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">client</span><span class="p">):</span>
+</span><span id="OnReady.__init__-19"><a href="#OnReady.__init__-19"><span class="linenos">19</span></a>        <span class="c1"># Guardar referencia al cliente principal</span>
+</span><span id="OnReady.__init__-20"><a href="#OnReady.__init__-20"><span class="linenos">20</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">client</span> <span class="o">=</span> <span class="n">client</span>
 </span></pre></div>
 
 
@@ -183,14 +195,21 @@
 
     </div>
     <a class="headerlink" href="#OnReady.on_ready"></a>
-            <div class="pdoc-code codehilite"><pre><span></span><span id="OnReady.on_ready-18"><a href="#OnReady.on_ready-18"><span class="linenos">18</span></a>    <span class="nd">@commands</span><span class="o">.</span><span class="n">Cog</span><span class="o">.</span><span class="n">listener</span><span class="p">()</span>
-</span><span id="OnReady.on_ready-19"><a href="#OnReady.on_ready-19"><span class="linenos">19</span></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">on_ready</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-</span><span id="OnReady.on_ready-20"><a href="#OnReady.on_ready-20"><span class="linenos">20</span></a><span class="w">        </span><span class="sd">"""Registra que el bot se inicializó correctamente y está listo para operar."""</span>
-</span><span id="OnReady.on_ready-21"><a href="#OnReady.on_ready-21"><span class="linenos">21</span></a>        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Bot initialized successfully and ready to operate"</span><span class="p">)</span>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="OnReady.on_ready-22"><a href="#OnReady.on_ready-22"><span class="linenos">22</span></a>    <span class="nd">@commands</span><span class="o">.</span><span class="n">Cog</span><span class="o">.</span><span class="n">listener</span><span class="p">()</span>
+</span><span id="OnReady.on_ready-23"><a href="#OnReady.on_ready-23"><span class="linenos">23</span></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">on_ready</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span id="OnReady.on_ready-24"><a href="#OnReady.on_ready-24"><span class="linenos">24</span></a><span class="w">        </span><span class="sd">"""EventHandler disparado cuando el bot está listo para recibir comandos y eventos.</span>
+</span><span id="OnReady.on_ready-25"><a href="#OnReady.on_ready-25"><span class="linenos">25</span></a>
+</span><span id="OnReady.on_ready-26"><a href="#OnReady.on_ready-26"><span class="linenos">26</span></a><span class="sd">        Imprime un mensaje de log indicando que la conexión fue exitosa.</span>
+</span><span id="OnReady.on_ready-27"><a href="#OnReady.on_ready-27"><span class="linenos">27</span></a><span class="sd">        Este es un punto de verificación importante para monitorear.</span>
+</span><span id="OnReady.on_ready-28"><a href="#OnReady.on_ready-28"><span class="linenos">28</span></a><span class="sd">        """</span>
+</span><span id="OnReady.on_ready-29"><a href="#OnReady.on_ready-29"><span class="linenos">29</span></a>        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Bot initialized successfully and ready to operate"</span><span class="p">)</span>
 </span></pre></div>
 
 
-            <div class="docstring"><p>Registra que el bot se inicializó correctamente y está listo para operar.</p>
+            <div class="docstring"><p>EventHandler disparado cuando el bot está listo para recibir comandos y eventos.</p>
+
+<p>Imprime un mensaje de log indicando que la conexión fue exitosa.
+Este es un punto de verificación importante para monitorear.</p>
 </div>
 
 

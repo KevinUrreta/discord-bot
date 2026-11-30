@@ -73,24 +73,24 @@
 </span><span id="L-2"><a href="#L-2"><span class="linenos"> 2</span></a>
 </span><span id="L-3"><a href="#L-3"><span class="linenos"> 3</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">discord.ext</span><span class="w"> </span><span class="kn">import</span> <span class="n">commands</span>
 </span><span id="L-4"><a href="#L-4"><span class="linenos"> 4</span></a>
-</span><span id="L-5"><a href="#L-5"><span class="linenos"> 5</span></a><span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">"discord"</span><span class="p">)</span>
-</span><span id="L-6"><a href="#L-6"><span class="linenos"> 6</span></a>
+</span><span id="L-5"><a href="#L-5"><span class="linenos"> 5</span></a><span class="c1"># Logger para registrar eventos del bot</span>
+</span><span id="L-6"><a href="#L-6"><span class="linenos"> 6</span></a><span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">"discord"</span><span class="p">)</span>
 </span><span id="L-7"><a href="#L-7"><span class="linenos"> 7</span></a>
-</span><span id="L-8"><a href="#L-8"><span class="linenos"> 8</span></a><span class="k">class</span><span class="w"> </span><span class="nc">OnGuildRemove</span><span class="p">(</span><span class="n">commands</span><span class="o">.</span><span class="n">Cog</span><span class="p">):</span>
-</span><span id="L-9"><a href="#L-9"><span class="linenos"> 9</span></a><span class="w">    </span><span class="sd">"""Registra cuándo el bot abandona un servidor o es retirado de él.</span>
-</span><span id="L-10"><a href="#L-10"><span class="linenos">10</span></a>
-</span><span id="L-11"><a href="#L-11"><span class="linenos">11</span></a><span class="sd">    :param client: Instancia del cliente principal del bot.</span>
-</span><span id="L-12"><a href="#L-12"><span class="linenos">12</span></a><span class="sd">    """</span>
-</span><span id="L-13"><a href="#L-13"><span class="linenos">13</span></a>
-</span><span id="L-14"><a href="#L-14"><span class="linenos">14</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">client</span><span class="p">):</span>
-</span><span id="L-15"><a href="#L-15"><span class="linenos">15</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">client</span> <span class="o">=</span> <span class="n">client</span>
-</span><span id="L-16"><a href="#L-16"><span class="linenos">16</span></a>
-</span><span id="L-17"><a href="#L-17"><span class="linenos">17</span></a>    <span class="nd">@commands</span><span class="o">.</span><span class="n">Cog</span><span class="o">.</span><span class="n">listener</span><span class="p">()</span>
-</span><span id="L-18"><a href="#L-18"><span class="linenos">18</span></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">on_guild_remove</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">guild</span><span class="p">):</span>
-</span><span id="L-19"><a href="#L-19"><span class="linenos">19</span></a><span class="w">        </span><span class="sd">"""Registra que el bot fue retirado de un servidor o lo abandonó.</span>
-</span><span id="L-20"><a href="#L-20"><span class="linenos">20</span></a>
-</span><span id="L-21"><a href="#L-21"><span class="linenos">21</span></a><span class="sd">        :param guild: Servidor al que corresponde el evento.</span>
-</span><span id="L-22"><a href="#L-22"><span class="linenos">22</span></a><span class="sd">        """</span>
+</span><span id="L-8"><a href="#L-8"><span class="linenos"> 8</span></a>
+</span><span id="L-9"><a href="#L-9"><span class="linenos"> 9</span></a><span class="k">class</span><span class="w"> </span><span class="nc">OnGuildRemove</span><span class="p">(</span><span class="n">commands</span><span class="o">.</span><span class="n">Cog</span><span class="p">):</span>
+</span><span id="L-10"><a href="#L-10"><span class="linenos">10</span></a><span class="w">    </span><span class="sd">"""Registra cuándo el bot abandona un servidor o es retirado de él."""</span>
+</span><span id="L-11"><a href="#L-11"><span class="linenos">11</span></a>
+</span><span id="L-12"><a href="#L-12"><span class="linenos">12</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">client</span><span class="p">):</span>
+</span><span id="L-13"><a href="#L-13"><span class="linenos">13</span></a>        <span class="c1"># Guardar referencia al cliente</span>
+</span><span id="L-14"><a href="#L-14"><span class="linenos">14</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">client</span> <span class="o">=</span> <span class="n">client</span>
+</span><span id="L-15"><a href="#L-15"><span class="linenos">15</span></a>
+</span><span id="L-16"><a href="#L-16"><span class="linenos">16</span></a>    <span class="nd">@commands</span><span class="o">.</span><span class="n">Cog</span><span class="o">.</span><span class="n">listener</span><span class="p">()</span>
+</span><span id="L-17"><a href="#L-17"><span class="linenos">17</span></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">on_guild_remove</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">guild</span><span class="p">):</span>
+</span><span id="L-18"><a href="#L-18"><span class="linenos">18</span></a><span class="w">        </span><span class="sd">"""Registra que el bot fue retirado de un servidor o lo abandonó.</span>
+</span><span id="L-19"><a href="#L-19"><span class="linenos">19</span></a>
+</span><span id="L-20"><a href="#L-20"><span class="linenos">20</span></a><span class="sd">        :param guild: Servidor al que corresponde el evento.</span>
+</span><span id="L-21"><a href="#L-21"><span class="linenos">21</span></a><span class="sd">        """</span>
+</span><span id="L-22"><a href="#L-22"><span class="linenos">22</span></a>        <span class="c1"># Loguear la salida del servidor y sus detalles</span>
 </span><span id="L-23"><a href="#L-23"><span class="linenos">23</span></a>        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
 </span><span id="L-24"><a href="#L-24"><span class="linenos">24</span></a>            <span class="sa">f</span><span class="s1">'The bot was removed from or left server: "</span><span class="si">{</span><span class="n">guild</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s1">" (ID: </span><span class="si">{</span><span class="n">guild</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s1">)'</span>
 </span><span id="L-25"><a href="#L-25"><span class="linenos">25</span></a>        <span class="p">)</span>
@@ -121,21 +121,20 @@
 
     </div>
     <a class="headerlink" href="#OnGuildRemove"></a>
-            <div class="pdoc-code codehilite"><pre><span></span><span id="OnGuildRemove-9"><a href="#OnGuildRemove-9"><span class="linenos"> 9</span></a><span class="k">class</span><span class="w"> </span><span class="nc">OnGuildRemove</span><span class="p">(</span><span class="n">commands</span><span class="o">.</span><span class="n">Cog</span><span class="p">):</span>
-</span><span id="OnGuildRemove-10"><a href="#OnGuildRemove-10"><span class="linenos">10</span></a><span class="w">    </span><span class="sd">"""Registra cuándo el bot abandona un servidor o es retirado de él.</span>
-</span><span id="OnGuildRemove-11"><a href="#OnGuildRemove-11"><span class="linenos">11</span></a>
-</span><span id="OnGuildRemove-12"><a href="#OnGuildRemove-12"><span class="linenos">12</span></a><span class="sd">    :param client: Instancia del cliente principal del bot.</span>
-</span><span id="OnGuildRemove-13"><a href="#OnGuildRemove-13"><span class="linenos">13</span></a><span class="sd">    """</span>
-</span><span id="OnGuildRemove-14"><a href="#OnGuildRemove-14"><span class="linenos">14</span></a>
-</span><span id="OnGuildRemove-15"><a href="#OnGuildRemove-15"><span class="linenos">15</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">client</span><span class="p">):</span>
-</span><span id="OnGuildRemove-16"><a href="#OnGuildRemove-16"><span class="linenos">16</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">client</span> <span class="o">=</span> <span class="n">client</span>
-</span><span id="OnGuildRemove-17"><a href="#OnGuildRemove-17"><span class="linenos">17</span></a>
-</span><span id="OnGuildRemove-18"><a href="#OnGuildRemove-18"><span class="linenos">18</span></a>    <span class="nd">@commands</span><span class="o">.</span><span class="n">Cog</span><span class="o">.</span><span class="n">listener</span><span class="p">()</span>
-</span><span id="OnGuildRemove-19"><a href="#OnGuildRemove-19"><span class="linenos">19</span></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">on_guild_remove</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">guild</span><span class="p">):</span>
-</span><span id="OnGuildRemove-20"><a href="#OnGuildRemove-20"><span class="linenos">20</span></a><span class="w">        </span><span class="sd">"""Registra que el bot fue retirado de un servidor o lo abandonó.</span>
-</span><span id="OnGuildRemove-21"><a href="#OnGuildRemove-21"><span class="linenos">21</span></a>
-</span><span id="OnGuildRemove-22"><a href="#OnGuildRemove-22"><span class="linenos">22</span></a><span class="sd">        :param guild: Servidor al que corresponde el evento.</span>
-</span><span id="OnGuildRemove-23"><a href="#OnGuildRemove-23"><span class="linenos">23</span></a><span class="sd">        """</span>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="OnGuildRemove-10"><a href="#OnGuildRemove-10"><span class="linenos">10</span></a><span class="k">class</span><span class="w"> </span><span class="nc">OnGuildRemove</span><span class="p">(</span><span class="n">commands</span><span class="o">.</span><span class="n">Cog</span><span class="p">):</span>
+</span><span id="OnGuildRemove-11"><a href="#OnGuildRemove-11"><span class="linenos">11</span></a><span class="w">    </span><span class="sd">"""Registra cuándo el bot abandona un servidor o es retirado de él."""</span>
+</span><span id="OnGuildRemove-12"><a href="#OnGuildRemove-12"><span class="linenos">12</span></a>
+</span><span id="OnGuildRemove-13"><a href="#OnGuildRemove-13"><span class="linenos">13</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">client</span><span class="p">):</span>
+</span><span id="OnGuildRemove-14"><a href="#OnGuildRemove-14"><span class="linenos">14</span></a>        <span class="c1"># Guardar referencia al cliente</span>
+</span><span id="OnGuildRemove-15"><a href="#OnGuildRemove-15"><span class="linenos">15</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">client</span> <span class="o">=</span> <span class="n">client</span>
+</span><span id="OnGuildRemove-16"><a href="#OnGuildRemove-16"><span class="linenos">16</span></a>
+</span><span id="OnGuildRemove-17"><a href="#OnGuildRemove-17"><span class="linenos">17</span></a>    <span class="nd">@commands</span><span class="o">.</span><span class="n">Cog</span><span class="o">.</span><span class="n">listener</span><span class="p">()</span>
+</span><span id="OnGuildRemove-18"><a href="#OnGuildRemove-18"><span class="linenos">18</span></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">on_guild_remove</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">guild</span><span class="p">):</span>
+</span><span id="OnGuildRemove-19"><a href="#OnGuildRemove-19"><span class="linenos">19</span></a><span class="w">        </span><span class="sd">"""Registra que el bot fue retirado de un servidor o lo abandonó.</span>
+</span><span id="OnGuildRemove-20"><a href="#OnGuildRemove-20"><span class="linenos">20</span></a>
+</span><span id="OnGuildRemove-21"><a href="#OnGuildRemove-21"><span class="linenos">21</span></a><span class="sd">        :param guild: Servidor al que corresponde el evento.</span>
+</span><span id="OnGuildRemove-22"><a href="#OnGuildRemove-22"><span class="linenos">22</span></a><span class="sd">        """</span>
+</span><span id="OnGuildRemove-23"><a href="#OnGuildRemove-23"><span class="linenos">23</span></a>        <span class="c1"># Loguear la salida del servidor y sus detalles</span>
 </span><span id="OnGuildRemove-24"><a href="#OnGuildRemove-24"><span class="linenos">24</span></a>        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
 </span><span id="OnGuildRemove-25"><a href="#OnGuildRemove-25"><span class="linenos">25</span></a>            <span class="sa">f</span><span class="s1">'The bot was removed from or left server: "</span><span class="si">{</span><span class="n">guild</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s1">" (ID: </span><span class="si">{</span><span class="n">guild</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s1">)'</span>
 </span><span id="OnGuildRemove-26"><a href="#OnGuildRemove-26"><span class="linenos">26</span></a>        <span class="p">)</span>
@@ -143,12 +142,6 @@
 
 
             <div class="docstring"><p>Registra cuándo el bot abandona un servidor o es retirado de él.</p>
-
-<h6 id="parameters">Parameters</h6>
-
-<ul>
-<li><strong>client</strong>:  Instancia del cliente principal del bot.</li>
-</ul>
 </div>
 
 
@@ -162,8 +155,9 @@
 
     </div>
     <a class="headerlink" href="#OnGuildRemove.__init__"></a>
-            <div class="pdoc-code codehilite"><pre><span></span><span id="OnGuildRemove.__init__-15"><a href="#OnGuildRemove.__init__-15"><span class="linenos">15</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">client</span><span class="p">):</span>
-</span><span id="OnGuildRemove.__init__-16"><a href="#OnGuildRemove.__init__-16"><span class="linenos">16</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">client</span> <span class="o">=</span> <span class="n">client</span>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="OnGuildRemove.__init__-13"><a href="#OnGuildRemove.__init__-13"><span class="linenos">13</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">client</span><span class="p">):</span>
+</span><span id="OnGuildRemove.__init__-14"><a href="#OnGuildRemove.__init__-14"><span class="linenos">14</span></a>        <span class="c1"># Guardar referencia al cliente</span>
+</span><span id="OnGuildRemove.__init__-15"><a href="#OnGuildRemove.__init__-15"><span class="linenos">15</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">client</span> <span class="o">=</span> <span class="n">client</span>
 </span></pre></div>
 
 
@@ -193,12 +187,13 @@
 
     </div>
     <a class="headerlink" href="#OnGuildRemove.on_guild_remove"></a>
-            <div class="pdoc-code codehilite"><pre><span></span><span id="OnGuildRemove.on_guild_remove-18"><a href="#OnGuildRemove.on_guild_remove-18"><span class="linenos">18</span></a>    <span class="nd">@commands</span><span class="o">.</span><span class="n">Cog</span><span class="o">.</span><span class="n">listener</span><span class="p">()</span>
-</span><span id="OnGuildRemove.on_guild_remove-19"><a href="#OnGuildRemove.on_guild_remove-19"><span class="linenos">19</span></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">on_guild_remove</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">guild</span><span class="p">):</span>
-</span><span id="OnGuildRemove.on_guild_remove-20"><a href="#OnGuildRemove.on_guild_remove-20"><span class="linenos">20</span></a><span class="w">        </span><span class="sd">"""Registra que el bot fue retirado de un servidor o lo abandonó.</span>
-</span><span id="OnGuildRemove.on_guild_remove-21"><a href="#OnGuildRemove.on_guild_remove-21"><span class="linenos">21</span></a>
-</span><span id="OnGuildRemove.on_guild_remove-22"><a href="#OnGuildRemove.on_guild_remove-22"><span class="linenos">22</span></a><span class="sd">        :param guild: Servidor al que corresponde el evento.</span>
-</span><span id="OnGuildRemove.on_guild_remove-23"><a href="#OnGuildRemove.on_guild_remove-23"><span class="linenos">23</span></a><span class="sd">        """</span>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="OnGuildRemove.on_guild_remove-17"><a href="#OnGuildRemove.on_guild_remove-17"><span class="linenos">17</span></a>    <span class="nd">@commands</span><span class="o">.</span><span class="n">Cog</span><span class="o">.</span><span class="n">listener</span><span class="p">()</span>
+</span><span id="OnGuildRemove.on_guild_remove-18"><a href="#OnGuildRemove.on_guild_remove-18"><span class="linenos">18</span></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">on_guild_remove</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">guild</span><span class="p">):</span>
+</span><span id="OnGuildRemove.on_guild_remove-19"><a href="#OnGuildRemove.on_guild_remove-19"><span class="linenos">19</span></a><span class="w">        </span><span class="sd">"""Registra que el bot fue retirado de un servidor o lo abandonó.</span>
+</span><span id="OnGuildRemove.on_guild_remove-20"><a href="#OnGuildRemove.on_guild_remove-20"><span class="linenos">20</span></a>
+</span><span id="OnGuildRemove.on_guild_remove-21"><a href="#OnGuildRemove.on_guild_remove-21"><span class="linenos">21</span></a><span class="sd">        :param guild: Servidor al que corresponde el evento.</span>
+</span><span id="OnGuildRemove.on_guild_remove-22"><a href="#OnGuildRemove.on_guild_remove-22"><span class="linenos">22</span></a><span class="sd">        """</span>
+</span><span id="OnGuildRemove.on_guild_remove-23"><a href="#OnGuildRemove.on_guild_remove-23"><span class="linenos">23</span></a>        <span class="c1"># Loguear la salida del servidor y sus detalles</span>
 </span><span id="OnGuildRemove.on_guild_remove-24"><a href="#OnGuildRemove.on_guild_remove-24"><span class="linenos">24</span></a>        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
 </span><span id="OnGuildRemove.on_guild_remove-25"><a href="#OnGuildRemove.on_guild_remove-25"><span class="linenos">25</span></a>            <span class="sa">f</span><span class="s1">'The bot was removed from or left server: "</span><span class="si">{</span><span class="n">guild</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s1">" (ID: </span><span class="si">{</span><span class="n">guild</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s1">)'</span>
 </span><span id="OnGuildRemove.on_guild_remove-26"><a href="#OnGuildRemove.on_guild_remove-26"><span class="linenos">26</span></a>        <span class="p">)</span>

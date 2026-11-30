@@ -60,21 +60,22 @@
 
                         <label class="view-source-button" for="mod-guild-view-source"><span>View Source</span></label>
 
-                        <div class="pdoc-code codehilite"><pre><span></span><span id="L-1"><a href="#L-1"><span class="linenos"> 1</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.infrastructure.database.connection</span><span class="w"> </span><span class="kn">import</span> <span class="n">Database</span>
-</span><span id="L-2"><a href="#L-2"><span class="linenos"> 2</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.infrastructure.database.models.guild</span><span class="w"> </span><span class="kn">import</span> <span class="n">GuildModel</span>
-</span><span id="L-3"><a href="#L-3"><span class="linenos"> 3</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.infrastructure.database.repositories.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseRepository</span>
-</span><span id="L-4"><a href="#L-4"><span class="linenos"> 4</span></a>
+                        <div class="pdoc-code codehilite"><pre><span></span><span id="L-1"><a href="#L-1"><span class="linenos"> 1</span></a><span class="c1"># Importaciones para repositorio de guilds</span>
+</span><span id="L-2"><a href="#L-2"><span class="linenos"> 2</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.infrastructure.database.connection</span><span class="w"> </span><span class="kn">import</span> <span class="n">Database</span>
+</span><span id="L-3"><a href="#L-3"><span class="linenos"> 3</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.infrastructure.database.models.guild</span><span class="w"> </span><span class="kn">import</span> <span class="n">GuildModel</span>
+</span><span id="L-4"><a href="#L-4"><span class="linenos"> 4</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">src.infrastructure.database.repositories.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseRepository</span>
 </span><span id="L-5"><a href="#L-5"><span class="linenos"> 5</span></a>
-</span><span id="L-6"><a href="#L-6"><span class="linenos"> 6</span></a><span class="k">class</span><span class="w"> </span><span class="nc">GuildRepository</span><span class="p">(</span><span class="n">BaseRepository</span><span class="p">[</span><span class="n">GuildModel</span><span class="p">]):</span>
-</span><span id="L-7"><a href="#L-7"><span class="linenos"> 7</span></a><span class="w">    </span><span class="sd">"""Repositorio para operaciones CRUD sobre servidores.</span>
-</span><span id="L-8"><a href="#L-8"><span class="linenos"> 8</span></a>
-</span><span id="L-9"><a href="#L-9"><span class="linenos"> 9</span></a><span class="sd">    Gestiona la persistencia de información de servidores en la base de datos.</span>
-</span><span id="L-10"><a href="#L-10"><span class="linenos">10</span></a>
-</span><span id="L-11"><a href="#L-11"><span class="linenos">11</span></a><span class="sd">    :param database: Instancia de la base de datos.</span>
+</span><span id="L-6"><a href="#L-6"><span class="linenos"> 6</span></a>
+</span><span id="L-7"><a href="#L-7"><span class="linenos"> 7</span></a><span class="k">class</span><span class="w"> </span><span class="nc">GuildRepository</span><span class="p">(</span><span class="n">BaseRepository</span><span class="p">[</span><span class="n">GuildModel</span><span class="p">]):</span>
+</span><span id="L-8"><a href="#L-8"><span class="linenos"> 8</span></a><span class="w">    </span><span class="sd">"""Repositorio para operaciones CRUD sobre servidores.</span>
+</span><span id="L-9"><a href="#L-9"><span class="linenos"> 9</span></a>
+</span><span id="L-10"><a href="#L-10"><span class="linenos">10</span></a><span class="sd">    Gestiona la persistencia de información de servidores en la base de datos.</span>
+</span><span id="L-11"><a href="#L-11"><span class="linenos">11</span></a><span class="sd">    Hereda de BaseRepository para obtener métodos comunes de CRUD.</span>
 </span><span id="L-12"><a href="#L-12"><span class="linenos">12</span></a><span class="sd">    """</span>
 </span><span id="L-13"><a href="#L-13"><span class="linenos">13</span></a>
 </span><span id="L-14"><a href="#L-14"><span class="linenos">14</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">database</span><span class="p">:</span> <span class="n">Database</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-</span><span id="L-15"><a href="#L-15"><span class="linenos">15</span></a>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">GuildModel</span><span class="p">,</span> <span class="n">database</span><span class="p">)</span>
+</span><span id="L-15"><a href="#L-15"><span class="linenos">15</span></a>        <span class="c1"># Inicializar el repositorio con el modelo GuildModel</span>
+</span><span id="L-16"><a href="#L-16"><span class="linenos">16</span></a>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">GuildModel</span><span class="p">,</span> <span class="n">database</span><span class="p">)</span>
 </span></pre></div>
 
 
@@ -90,28 +91,23 @@
 
     </div>
     <a class="headerlink" href="#GuildRepository"></a>
-            <div class="pdoc-code codehilite"><pre><span></span><span id="GuildRepository-7"><a href="#GuildRepository-7"><span class="linenos"> 7</span></a><span class="k">class</span><span class="w"> </span><span class="nc">GuildRepository</span><span class="p">(</span><span class="n">BaseRepository</span><span class="p">[</span><span class="n">GuildModel</span><span class="p">]):</span>
-</span><span id="GuildRepository-8"><a href="#GuildRepository-8"><span class="linenos"> 8</span></a><span class="w">    </span><span class="sd">"""Repositorio para operaciones CRUD sobre servidores.</span>
-</span><span id="GuildRepository-9"><a href="#GuildRepository-9"><span class="linenos"> 9</span></a>
-</span><span id="GuildRepository-10"><a href="#GuildRepository-10"><span class="linenos">10</span></a><span class="sd">    Gestiona la persistencia de información de servidores en la base de datos.</span>
-</span><span id="GuildRepository-11"><a href="#GuildRepository-11"><span class="linenos">11</span></a>
-</span><span id="GuildRepository-12"><a href="#GuildRepository-12"><span class="linenos">12</span></a><span class="sd">    :param database: Instancia de la base de datos.</span>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="GuildRepository-8"><a href="#GuildRepository-8"><span class="linenos"> 8</span></a><span class="k">class</span><span class="w"> </span><span class="nc">GuildRepository</span><span class="p">(</span><span class="n">BaseRepository</span><span class="p">[</span><span class="n">GuildModel</span><span class="p">]):</span>
+</span><span id="GuildRepository-9"><a href="#GuildRepository-9"><span class="linenos"> 9</span></a><span class="w">    </span><span class="sd">"""Repositorio para operaciones CRUD sobre servidores.</span>
+</span><span id="GuildRepository-10"><a href="#GuildRepository-10"><span class="linenos">10</span></a>
+</span><span id="GuildRepository-11"><a href="#GuildRepository-11"><span class="linenos">11</span></a><span class="sd">    Gestiona la persistencia de información de servidores en la base de datos.</span>
+</span><span id="GuildRepository-12"><a href="#GuildRepository-12"><span class="linenos">12</span></a><span class="sd">    Hereda de BaseRepository para obtener métodos comunes de CRUD.</span>
 </span><span id="GuildRepository-13"><a href="#GuildRepository-13"><span class="linenos">13</span></a><span class="sd">    """</span>
 </span><span id="GuildRepository-14"><a href="#GuildRepository-14"><span class="linenos">14</span></a>
 </span><span id="GuildRepository-15"><a href="#GuildRepository-15"><span class="linenos">15</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">database</span><span class="p">:</span> <span class="n">Database</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-</span><span id="GuildRepository-16"><a href="#GuildRepository-16"><span class="linenos">16</span></a>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">GuildModel</span><span class="p">,</span> <span class="n">database</span><span class="p">)</span>
+</span><span id="GuildRepository-16"><a href="#GuildRepository-16"><span class="linenos">16</span></a>        <span class="c1"># Inicializar el repositorio con el modelo GuildModel</span>
+</span><span id="GuildRepository-17"><a href="#GuildRepository-17"><span class="linenos">17</span></a>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">GuildModel</span><span class="p">,</span> <span class="n">database</span><span class="p">)</span>
 </span></pre></div>
 
 
             <div class="docstring"><p>Repositorio para operaciones CRUD sobre servidores.</p>
 
-<p>Gestiona la persistencia de información de servidores en la base de datos.</p>
-
-<h6 id="parameters">Parameters</h6>
-
-<ul>
-<li><strong>database</strong>:  Instancia de la base de datos.</li>
-</ul>
+<p>Gestiona la persistencia de información de servidores en la base de datos.
+Hereda de BaseRepository para obtener métodos comunes de CRUD.</p>
 </div>
 
 
@@ -126,7 +122,8 @@
     </div>
     <a class="headerlink" href="#GuildRepository.__init__"></a>
             <div class="pdoc-code codehilite"><pre><span></span><span id="GuildRepository.__init__-15"><a href="#GuildRepository.__init__-15"><span class="linenos">15</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">database</span><span class="p">:</span> <span class="n">Database</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-</span><span id="GuildRepository.__init__-16"><a href="#GuildRepository.__init__-16"><span class="linenos">16</span></a>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">GuildModel</span><span class="p">,</span> <span class="n">database</span><span class="p">)</span>
+</span><span id="GuildRepository.__init__-16"><a href="#GuildRepository.__init__-16"><span class="linenos">16</span></a>        <span class="c1"># Inicializar el repositorio con el modelo GuildModel</span>
+</span><span id="GuildRepository.__init__-17"><a href="#GuildRepository.__init__-17"><span class="linenos">17</span></a>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">GuildModel</span><span class="p">,</span> <span class="n">database</span><span class="p">)</span>
 </span></pre></div>
 
 
