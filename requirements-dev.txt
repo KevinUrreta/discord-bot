@@ -1,8 +1,9 @@
-pytest
-aiosqlite
-pytest-cov
-ruff
-black
-isort
-mypy
-pre-commit
+pytest==9.2.0
+aiosqlite==0.22.1
+pytest-cov==7.1.0
+ruff==0.17.6
+black==26.10.1
+isort==9.0.2
+mypy==2.4.1
+pre-commit==4.7.0
+pdoc==16.0.0
