@@ -57,7 +57,7 @@
         "purge": {
           "success": {
             "title": "Mensajes eliminados",
-            "description": "Se han eliminado **{count}** mensajes de este canal.",
+            "description": "Se han eliminado **{amount}** mensajes de este canal.",
             "footer": {
               "text": "Pedido por: {user}"
             }
@@ -489,7 +489,7 @@
       "members": {
         "info": {
           "title": "Información de Miembros",
-          "description": "Miembros registrados en BD para este servidor: **{count}**\nEjemplos de usuarios:\n{users}",
+          "description": "Miembros registrados en BD para este servidor: **{amount}**\nEjemplos de usuarios:\n{users}",
           "footer": {
             "text": "Pedido por: {user}"
           }

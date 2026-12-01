@@ -57,7 +57,7 @@
         "purge": {
           "success": {
             "title": "Messages Deleted",
-            "description": "**{count}** messages have been deleted from this channel.",
+            "description": "**{amount}** messages have been deleted from this channel.",
             "footer": {
               "text": "Requested by: {user}"
             }
@@ -464,7 +464,7 @@
       "members": {
         "info": {
           "title": "Member Information",
-          "description": "Members registered in DB for this server: **{count}**\nExamples of users:\n{users}",
+          "description": "Members registered in DB for this server: **{amount}**\nExamples of users:\n{users}",
           "footer": {
             "text": "Requested by: {user}"
           }
