@@ -53,6 +53,7 @@ class Language(commands.Cog):
                     key="app.commands.settings.language.current_language",
                     language=current,
                     supported=translator.get_supported_languages(),
+                    user=ctx.author.display_name,
                     footer_icon=ctx.author.display_avatar.url,
                 )
             )
@@ -69,6 +70,7 @@ class Language(commands.Cog):
                     key="app.commands.settings.language.not_supported",
                     err=language,
                     supported=translator.get_supported_languages(),
+                    user=ctx.author.display_name,
                     footer_icon=ctx.author.display_avatar.url,
                 )
             )
@@ -82,6 +84,7 @@ class Language(commands.Cog):
                 ctx,
                 key="app.commands.settings.language.set_language",
                 language=normalized,
+                user=ctx.author.display_name,
                 footer_icon=ctx.author.display_avatar.url,
             )
         )
